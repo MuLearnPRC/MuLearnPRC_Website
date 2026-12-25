@@ -1,40 +1,46 @@
 /* ==========================================================================
-   MuLearn PRC — Neo-Brutalist Poster & Editorial Bento Design System
-   Inspired by Sahil K George's Karma Mining Edition
-   Supports Light (Orange / Cream / Teal / Gold) & Dark (Obsidian / Ember / Gold)
+   MuLearn PRC — Royal Violet Neo-Brutalist Poster & Paper-Grid System
+   Inspired by Sahil K George's layout architecture & hard-ink poster framing
+   Palette: Electric Violet (#7C3AED), Canary Gold (#FDE047),
+            Cyber Mint (#2DD4BF), Vivid Rose (#F472B6), Pitch Ink (#111111)
    ========================================================================== */
 
 :root {
-  /* Core Sahil Neo-Brutalist Palette */
-  --karma-orange: #fb6624;
-  --orange-deep: #d94f14;
-  --ember: #8a3d00;
-  --karma-cream: #f6e9d8;
-  --karma-light: #fff2e1;
-  --karma-muted: #ecdfcf;
-  --karma-teal: #35b3a8;
-  --teal-deep: #0f7a70;
-  --karma-gold: #f2b96a;
-  --gold-deep: #c77f1a;
-  --karma-black: #111111;
+  /* Core MuLearn Purple & Complementary Neo-Brutalist Accents */
+  --mu-purple: #7c3aed;
+  --mu-purple-deep: #5b21b6;
+  --mu-purple-rich: #6d28d9;
+  --mu-lilac: #ddd6fe;
+  --mu-lilac-soft: #f6f1fc;
+  --mu-lilac-card: #fdfbff;
+  --mu-lilac-band: #eae0fa;
+
+  --mu-gold: #fde047;
+  --mu-gold-deep: #eab308;
+  --mu-teal: #2dd4bf;
+  --mu-teal-deep: #0f766e;
+  --mu-rose: #f472b6;
+  --mu-rose-deep: #db2777;
+
   --hard-ink: #111111;
   --white: #ffffff;
 
   /* Semantic Surface & Text Tokens (Light Mode Default) */
-  --bg-canvas: #f6e9d8;
-  --bg-card: #fff2e1;
-  --bg-band-alt: #ecdfcf;
-  --bg-band-teal: #35b3a8;
-  --bg-nav: #f6e9d8;
-  --bg-hero: #fb6624;
+  --bg-canvas: var(--mu-lilac-soft);
+  --bg-card: var(--mu-lilac-card);
+  --bg-band-alt: var(--mu-lilac-band);
+  --bg-band-teal: var(--mu-teal);
+  --bg-nav: var(--mu-lilac-soft);
+  --bg-hero: linear-gradient(155deg, #7c3aed 0%, #6d28d9 100%);
+
   --ink: #111111;
-  --ink-body: #2c251c;
-  --ink-muted: #4c4436;
+  --ink-body: #282136;
+  --ink-muted: #554b66;
   --border-ink: #111111;
   --shadow-ink: #111111;
-  --grid-line: rgba(17, 17, 17, 0.048);
+  --grid-line: rgba(91, 33, 182, 0.062);
 
-  /* Hard Offset Shadows — Zero Blurry Haze */
+  /* Hard Offset Shadows — Zero Soft Haze */
   --shadow-xs: 3px 3px 0 var(--shadow-ink);
   --shadow-sm: 4px 4px 0 var(--shadow-ink);
   --shadow-1: 6px 6px 0 var(--shadow-ink);
@@ -54,20 +60,22 @@
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-/* Dark Mode — Midnight Poster Neo-Brutalist Edition */
+/* Dark Mode — Midnight Violet Poster Edition */
 [data-theme="dark"] {
-  --bg-canvas: #13110f;
-  --bg-card: #1f1b18;
-  --bg-band-alt: #191613;
-  --bg-band-teal: #114b46;
-  --bg-nav: #161310;
-  --bg-hero: #1b1512;
-  --ink: #f6e9d8;
-  --ink-body: #ded1bf;
-  --ink-muted: #b0a392;
-  --border-ink: #f2b96a;
+  --bg-canvas: #0f0b1a;
+  --bg-card: #191429;
+  --bg-band-alt: #141022;
+  --bg-band-teal: #0f4c46;
+  --bg-nav: #130e21;
+  --bg-hero:
+    radial-gradient(circle at 80% 25%, rgba(139, 92, 246, 0.28), transparent 48%),
+    linear-gradient(180deg, #1b1233 0%, #110d1f 100%);
+  --ink: #f5f3ff;
+  --ink-body: #ddd6fe;
+  --ink-muted: #a79bc4;
+  --border-ink: #c4b5fd;
   --shadow-ink: #000000;
-  --grid-line: rgba(246, 233, 216, 0.045);
+  --grid-line: rgba(196, 181, 253, 0.055);
 }
 
 /* ==========================================================================
@@ -157,28 +165,28 @@ main.main-content {
 
 .btn-primary {
   background: var(--hard-ink);
-  color: var(--karma-light);
-  box-shadow: 4px 4px 0 var(--karma-gold);
+  color: var(--white);
+  box-shadow: 4px 4px 0 var(--mu-gold);
 }
 
 .btn-primary:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--karma-gold);
+  box-shadow: 6px 6px 0 var(--mu-gold);
 }
 
 .btn-primary:active {
   transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--karma-gold);
+  box-shadow: 1px 1px 0 var(--mu-gold);
 }
 
 .btn-secondary {
-  background: var(--karma-light);
+  background: var(--mu-lilac-card);
   color: var(--hard-ink);
   box-shadow: 4px 4px 0 var(--hard-ink);
 }
 
 .btn-secondary:hover {
-  background: var(--karma-gold);
+  background: var(--mu-gold);
   transform: translate(-2px, -2px);
   box-shadow: 6px 6px 0 var(--hard-ink);
 }
@@ -195,21 +203,27 @@ main.main-content {
 
 /* Dark mode button border contrast */
 [data-theme="dark"] .btn-primary {
-  background: var(--karma-gold);
-  color: var(--hard-ink);
-  border-color: var(--hard-ink);
-  box-shadow: 4px 4px 0 var(--karma-orange);
+  background: var(--mu-purple);
+  color: var(--white);
+  border-color: var(--mu-lilac);
+  box-shadow: 4px 4px 0 var(--mu-gold);
 }
 
 [data-theme="dark"] .btn-primary:hover {
-  box-shadow: 6px 6px 0 var(--karma-orange);
+  background: var(--mu-purple-rich);
+  box-shadow: 6px 6px 0 var(--mu-gold);
 }
 
 [data-theme="dark"] .btn-secondary {
   background: var(--bg-card);
   color: var(--ink);
-  border-color: var(--karma-gold);
+  border-color: var(--border-ink);
   box-shadow: 4px 4px 0 #000000;
+}
+
+[data-theme="dark"] .btn-secondary:hover {
+  background: var(--mu-lilac);
+  color: var(--hard-ink);
 }
 
 /* ==========================================================================
@@ -228,7 +242,7 @@ main.main-content {
 }
 
 .navbar-header.scrolled {
-  box-shadow: 0 5px 0 rgba(17, 17, 17, 0.16);
+  box-shadow: 0 5px 0 rgba(91, 33, 182, 0.16);
 }
 
 .navbar-container {
@@ -256,7 +270,7 @@ main.main-content {
   object-fit: contain;
   border-radius: 10px;
   padding: 4px;
-  background: var(--karma-light);
+  background: var(--white);
   border: 2px solid var(--border-ink);
   box-shadow: 3px 3px 0 var(--shadow-ink);
 }
@@ -309,8 +323,8 @@ main.main-content {
 }
 
 .nav-item.active {
-  background: var(--karma-orange);
-  color: var(--hard-ink);
+  background: var(--mu-purple);
+  color: var(--white);
   border-color: var(--border-ink);
   box-shadow: 3px 3px 0 var(--shadow-ink);
 }
@@ -343,7 +357,7 @@ main.main-content {
 }
 
 .theme-toggle-btn:hover, #themeToggle:hover {
-  background: var(--karma-gold);
+  background: var(--mu-gold);
   color: var(--hard-ink);
   transform: translate(-1px, -1px);
   box-shadow: 4px 4px 0 var(--shadow-ink);
@@ -382,7 +396,7 @@ main.main-content {
   width: min(320px, 86vw);
   background: var(--bg-canvas);
   border-left: 3px solid var(--border-ink);
-  box-shadow: -8px 0 0 rgba(17, 17, 17, 0.25);
+  box-shadow: -8px 0 0 rgba(17, 17, 17, 0.28);
   z-index: 1100;
   padding: 24px 20px;
   display: flex;
@@ -411,8 +425,8 @@ main.main-content {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: var(--karma-orange);
-  color: var(--hard-ink);
+  background: var(--mu-purple);
+  color: var(--white);
   border: 2px solid var(--border-ink);
   box-shadow: 2px 2px 0 var(--shadow-ink);
   display: grid;
@@ -444,8 +458,8 @@ main.main-content {
 }
 
 .mobile-nav-item.active, .mobile-nav-item:hover {
-  background: var(--karma-orange);
-  color: var(--hard-ink);
+  background: var(--mu-purple);
+  color: var(--white);
 }
 
 .mobile-theme-btn,
@@ -471,7 +485,7 @@ main.main-content {
 }
 
 /* ==========================================================================
-   Hero Section — Sahil Orange Poster Band + Geometric Shapes + Sticker Cards
+   Hero Section — MuLearn Royal Violet Poster + Complementary Accents
    ========================================================================== */
 .hero-section {
   position: relative;
@@ -479,23 +493,16 @@ main.main-content {
   border-bottom: 3px solid var(--border-ink);
   overflow: hidden;
   padding-top: clamp(24px, 3.2vw, 42px);
-  color: var(--hard-ink);
+  color: var(--white);
 }
 
-[data-theme="dark"] .hero-section {
-  color: var(--ink);
-  background:
-    radial-gradient(circle at 80% 25%, rgba(251, 102, 36, 0.18), transparent 45%),
-    linear-gradient(180deg, #1d1612 0%, #17120f 100%);
-}
-
-/* Radial masked subtle grid over Orange Hero */
+/* Subtle Lilac Grid overlay across Hero */
 .hero-grid-bg {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(255, 242, 225, 0.16) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 242, 225, 0.16) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
   background-size: 40px 40px;
   mask-image: radial-gradient(ellipse 80% 78% at 55% 42%, #000 40%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 80% 78% at 55% 42%, #000 40%, transparent 100%);
@@ -504,8 +511,8 @@ main.main-content {
 
 [data-theme="dark"] .hero-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(242, 185, 106, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(242, 185, 106, 0.08) 1px, transparent 1px);
+    linear-gradient(to right, rgba(196, 181, 253, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(196, 181, 253, 0.08) 1px, transparent 1px);
 }
 
 /* Poster Geometric Shapes */
@@ -516,7 +523,7 @@ main.main-content {
   width: 148px;
   height: 148px;
   border-radius: 50%;
-  background: var(--karma-gold);
+  background: var(--mu-gold);
   border: 3px solid var(--hard-ink);
   box-shadow: 6px 6px 0 var(--hard-ink);
   pointer-events: none;
@@ -542,7 +549,7 @@ main.main-content {
   height: 68px;
   left: -18px;
   top: 72px;
-  background: var(--karma-teal);
+  background: var(--mu-teal);
   box-shadow: 4px 4px 0 var(--hard-ink);
 }
 
@@ -551,7 +558,7 @@ main.main-content {
   height: 44px;
   left: 41%;
   bottom: 84px;
-  background: var(--karma-light);
+  background: var(--mu-rose);
   box-shadow: 3px 3px 0 var(--hard-ink);
 }
 
@@ -560,7 +567,7 @@ main.main-content {
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background: var(--karma-gold);
+  background: var(--mu-gold);
   border: 3px solid var(--hard-ink);
   display: grid;
   place-items: center;
@@ -585,6 +592,7 @@ main.main-content {
   width: 52px;
   height: 52px;
   font-size: 20px;
+  background: var(--mu-teal);
   animation-delay: -2.4s;
 }
 
@@ -608,16 +616,16 @@ main.main-content {
   padding: 6px 14px 6px 8px;
   border-radius: var(--r-pill);
   background: var(--hard-ink);
-  color: var(--karma-light);
+  color: var(--white);
   font-size: 12.5px;
   font-weight: 700;
-  box-shadow: 4px 4px 0 rgba(17, 17, 17, 0.25);
+  box-shadow: 4px 4px 0 rgba(17, 17, 17, 0.35);
   margin-bottom: 18px;
   max-width: 100%;
 }
 
 .hero-badge .badge-pill {
-  background: var(--karma-gold);
+  background: var(--mu-gold);
   color: var(--hard-ink);
   padding: 3px 10px;
   border-radius: var(--r-pill);
@@ -641,7 +649,7 @@ main.main-content {
 
 .hero-heading .stroke {
   display: inline-block;
-  color: var(--karma-light);
+  color: var(--white);
   -webkit-text-stroke: 2.5px var(--hard-ink);
   paint-order: stroke fill;
   text-shadow: 5px 5px 0 var(--hard-ink);
@@ -650,29 +658,31 @@ main.main-content {
 .hero-heading .solid,
 .hero-heading .highlight {
   display: inline-block;
-  color: var(--hard-ink);
-  text-shadow: 4px 4px 0 var(--karma-light);
+  color: var(--mu-gold);
+  -webkit-text-stroke: 2px var(--hard-ink);
+  paint-order: stroke fill;
+  text-shadow: 5px 5px 0 var(--hard-ink);
 }
 
 [data-theme="dark"] .hero-heading .stroke {
-  color: var(--karma-orange);
-  -webkit-text-stroke: 2px var(--karma-light);
+  color: #c4b5fd;
+  -webkit-text-stroke: 2px #111111;
   text-shadow: 5px 5px 0 #000000;
 }
 
 [data-theme="dark"] .hero-heading .solid,
 [data-theme="dark"] .hero-heading .highlight {
-  color: var(--karma-light);
-  text-shadow: 4px 4px 0 var(--karma-orange);
+  color: var(--mu-gold);
+  text-shadow: 4px 4px 0 var(--mu-purple);
 }
 
 .hero-subtext {
-  font-size: clamp(16px, 1.45vw, 19px);
-  font-weight: 600;
-  line-height: 1.5;
+  font-size: clamp(16px, 1.4vw, 18.5px);
+  font-weight: 500;
+  line-height: 1.55;
   max-width: 560px;
   margin-bottom: 18px;
-  color: var(--hard-ink);
+  color: #f5f3ff;
 }
 
 [data-theme="dark"] .hero-subtext {
@@ -683,15 +693,17 @@ main.main-content {
   font-style: normal;
   font-weight: 800;
   background: var(--hard-ink);
-  color: var(--karma-gold);
+  color: var(--mu-gold);
   padding: 2px 10px;
   border-radius: 8px;
+  border: 1.5px solid var(--mu-lilac);
   display: inline-block;
 }
 
 [data-theme="dark"] .hero-em {
-  background: var(--karma-orange);
-  color: var(--hard-ink);
+  background: var(--mu-purple);
+  color: var(--white);
+  border-color: var(--mu-gold);
 }
 
 .hero-meta {
@@ -708,25 +720,25 @@ main.main-content {
   letter-spacing: 0.04em;
   padding: 6px 12px;
   border-radius: 10px;
-  background: var(--karma-light);
+  background: var(--mu-lilac-card);
   color: var(--hard-ink);
   border: 2px solid var(--hard-ink);
   box-shadow: 3px 3px 0 var(--hard-ink);
 }
 
 .meta-chip.gold {
-  background: var(--hard-ink);
-  color: var(--karma-gold);
+  background: var(--mu-gold);
+  color: var(--hard-ink);
 }
 
 [data-theme="dark"] .meta-chip {
   background: var(--bg-card);
   color: var(--ink);
-  border-color: var(--karma-gold);
+  border-color: var(--border-ink);
 }
 
 [data-theme="dark"] .meta-chip.gold {
-  background: var(--karma-gold);
+  background: var(--mu-gold);
   color: var(--hard-ink);
 }
 
@@ -747,7 +759,7 @@ main.main-content {
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: var(--karma-light);
+  background: var(--mu-lilac-card);
   color: var(--hard-ink);
   border: 2px solid var(--hard-ink);
   box-shadow: 3px 3px 0 var(--hard-ink);
@@ -758,7 +770,7 @@ main.main-content {
 }
 
 .social-icon-btn:hover {
-  background: var(--karma-gold);
+  background: var(--mu-gold);
   transform: translate(-1px, -1px);
   box-shadow: 4px 4px 0 var(--hard-ink);
 }
@@ -766,7 +778,7 @@ main.main-content {
 [data-theme="dark"] .social-icon-btn {
   background: var(--bg-card);
   color: var(--ink);
-  border-color: var(--karma-gold);
+  border-color: var(--border-ink);
 }
 
 .hero-stats {
@@ -778,7 +790,7 @@ main.main-content {
 }
 
 [data-theme="dark"] .hero-stats {
-  border-top-color: rgba(242, 185, 106, 0.35);
+  border-top-color: rgba(196, 181, 253, 0.35);
 }
 
 .hero-stats strong {
@@ -787,11 +799,8 @@ main.main-content {
   font-size: 32px;
   font-weight: 700;
   line-height: 1;
-  color: var(--hard-ink);
-}
-
-[data-theme="dark"] .hero-stats strong {
-  color: var(--karma-gold);
+  color: var(--mu-gold);
+  text-shadow: 2px 2px 0 var(--hard-ink);
 }
 
 .hero-stats span {
@@ -802,14 +811,14 @@ main.main-content {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   margin-top: 4px;
-  color: rgba(17, 17, 17, 0.78);
+  color: #f5f3ff;
 }
 
 [data-theme="dark"] .hero-stats span {
   color: var(--ink-muted);
 }
 
-/* Right Column: Sahil Poster Visual Frame + Floating Stickers */
+/* Right Column: Poster Visual Frame + Floating Stickers */
 .hero-image-wrapper {
   position: relative;
   padding: 20px 8px 68px;
@@ -824,8 +833,8 @@ main.main-content {
   right: 12px;
   z-index: 6;
   background: var(--hard-ink);
-  color: var(--karma-gold);
-  border: 2px solid var(--karma-light);
+  color: var(--mu-gold);
+  border: 2px solid var(--white);
   border-radius: 12px;
   padding: 7px 14px;
   font-family: var(--font-display);
@@ -838,7 +847,7 @@ main.main-content {
 
 .coin-burst small {
   display: block;
-  color: var(--karma-light);
+  color: var(--white);
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 600;
@@ -853,8 +862,8 @@ main.main-content {
   pointer-events: none;
 }
 
-[data-theme="dark"] .hero-squiggle path {
-  stroke: var(--karma-gold);
+.hero-squiggle path {
+  stroke: var(--mu-gold);
 }
 
 .blob-frame-container {
@@ -862,7 +871,7 @@ main.main-content {
   z-index: 2;
   width: 100%;
   max-width: 500px;
-  background: var(--karma-light);
+  background: var(--mu-lilac-card);
   border: 3px solid var(--hard-ink);
   border-radius: var(--r-lg);
   padding: 10px;
@@ -878,7 +887,7 @@ main.main-content {
 
 [data-theme="dark"] .blob-frame-container {
   background: var(--bg-card);
-  border-color: var(--karma-gold);
+  border-color: var(--border-ink);
   box-shadow: 8px 8px 0 #000000;
 }
 
@@ -895,7 +904,7 @@ main.main-content {
 }
 
 [data-theme="dark"] .team-group-img {
-  border-color: rgba(242, 185, 106, 0.45);
+  border-color: rgba(196, 181, 253, 0.45);
 }
 
 .hero-frame-chip {
@@ -908,8 +917,8 @@ main.main-content {
   padding: 5px 12px;
   border-radius: var(--r-pill);
   background: var(--hard-ink);
-  color: var(--karma-light);
-  border: 2px solid var(--karma-light);
+  color: var(--white);
+  border: 2px solid var(--white);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
@@ -920,7 +929,7 @@ main.main-content {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--karma-teal);
+  background: var(--mu-teal);
   animation: pulseDot 2s infinite;
 }
 
@@ -932,7 +941,7 @@ main.main-content {
   width: min(320px, 88%);
   margin-top: -36px;
   margin-right: 4px;
-  background: var(--karma-light);
+  background: var(--mu-lilac-card);
   color: var(--hard-ink);
   border: 3px solid var(--hard-ink);
   border-radius: 18px;
@@ -944,7 +953,7 @@ main.main-content {
 [data-theme="dark"] .hero-mini-card {
   background: var(--bg-card);
   color: var(--ink);
-  border-color: var(--karma-gold);
+  border-color: var(--border-ink);
   box-shadow: 6px 6px 0 #000000;
 }
 
@@ -956,7 +965,7 @@ main.main-content {
   letter-spacing: 0.06em;
   padding: 3px 10px;
   border-radius: var(--r-pill);
-  background: var(--karma-teal);
+  background: var(--mu-teal);
   color: var(--hard-ink);
   border: 2px solid var(--hard-ink);
   margin-bottom: 10px;
@@ -972,8 +981,8 @@ main.main-content {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: var(--karma-orange);
-  color: var(--hard-ink);
+  background: var(--mu-purple);
+  color: var(--white);
   border: 2px solid var(--hard-ink);
   display: grid;
   place-items: center;
@@ -999,20 +1008,20 @@ main.main-content {
   height: 10px;
   border-radius: var(--r-pill);
   border: 2px solid var(--hard-ink);
-  background: var(--karma-cream);
+  background: var(--mu-lilac);
   overflow: hidden;
   margin-top: 10px;
 }
 
 [data-theme="dark"] .hero-mini-card .mini-progress {
   background: var(--bg-canvas);
-  border-color: var(--karma-gold);
+  border-color: var(--border-ink);
 }
 
 .hero-mini-card .mini-progress i {
   display: block;
   height: 100%;
-  background: var(--karma-orange);
+  background: linear-gradient(90deg, var(--mu-purple) 0%, var(--mu-rose) 100%);
 }
 
 .hero-mini-card .karma-line {
@@ -1026,27 +1035,27 @@ main.main-content {
 }
 
 .hero-mini-card .karma-line strong {
-  color: var(--orange-deep);
+  color: var(--mu-purple-deep);
 }
 
 [data-theme="dark"] .hero-mini-card .karma-line strong {
-  color: var(--karma-gold);
+  color: var(--mu-gold);
 }
 
 /* ==========================================================================
-   Full-Width Black Ticker Strip (Sahil Signature Separator)
+   Full-Width Obsidian Ticker Strip
    ========================================================================== */
 .ticker {
   width: 100%;
   background: var(--hard-ink);
-  color: var(--karma-light);
+  color: var(--white);
   border-top: 3px solid var(--hard-ink);
   overflow: hidden;
 }
 
 [data-theme="dark"] .ticker {
-  border-top: 3px solid var(--karma-gold);
-  background: #0c0b0a;
+  border-top: 3px solid var(--border-ink);
+  background: #0a0712;
 }
 
 .ticker-track {
@@ -1068,11 +1077,11 @@ main.main-content {
 }
 
 .ticker b {
-  color: var(--karma-gold);
+  color: var(--mu-gold);
 }
 
 /* ==========================================================================
-   Manifesto Section & Stats Bar (Cream Paper Grid Band)
+   Manifesto Section & Stats Bar (Lavender Paper Grid Band)
    ========================================================================== */
 .manifesto-section {
   max-width: 1280px;
@@ -1083,7 +1092,7 @@ main.main-content {
 .manifesto-container {
   background: var(--bg-card);
   border: 3px solid var(--border-ink);
-  border-left: 10px solid var(--karma-orange);
+  border-left: 10px solid var(--mu-purple);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-1);
   padding: clamp(24px, 3.5vw, 44px);
@@ -1095,12 +1104,12 @@ main.main-content {
   font-size: 11.5px;
   font-weight: 800;
   letter-spacing: 0.14em;
-  color: var(--orange-deep);
+  color: var(--mu-purple-deep);
   margin-bottom: 10px;
 }
 
 [data-theme="dark"] .manifesto-eyebrow {
-  color: var(--karma-gold);
+  color: var(--mu-gold);
 }
 
 .manifesto-text {
@@ -1113,7 +1122,7 @@ main.main-content {
 }
 
 .manifesto-text mark {
-  background: var(--karma-gold);
+  background: var(--mu-gold);
   color: var(--hard-ink);
   padding: 1px 10px;
   border-radius: 8px;
@@ -1152,7 +1161,7 @@ main.main-content {
 }
 
 .stat-card:nth-child(2), .stat-item:nth-child(2) {
-  background: var(--karma-gold);
+  background: var(--mu-lilac);
   color: var(--hard-ink);
 }
 
@@ -1167,7 +1176,7 @@ main.main-content {
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.03em;
-  color: var(--orange-deep);
+  color: var(--mu-purple-deep);
 }
 
 .stat-card:nth-child(2) .stat-number,
@@ -1177,7 +1186,7 @@ main.main-content {
 
 [data-theme="dark"] .stat-number,
 [data-theme="dark"] .stat-value {
-  color: var(--karma-gold);
+  color: var(--mu-gold);
 }
 
 [data-theme="dark"] .stat-card:nth-child(2) .stat-number,
@@ -1220,9 +1229,13 @@ main.main-content {
   display: block;
   width: 56px;
   height: 5px;
-  background: var(--karma-orange);
+  background: var(--mu-purple);
   border-radius: 99px;
   margin-top: 10px;
+}
+
+[data-theme="dark"] .column-title::after {
+  background: #a78bfa;
 }
 
 [style*="text-align: center"] .column-title::after {
@@ -1230,7 +1243,7 @@ main.main-content {
   margin-right: auto;
 }
 
-/* Dashboard (Execom + Leaderboard) sits on Deep Cream Band */
+/* Dashboard (Execom + Leaderboard) sits on Deep Lavender Band */
 #execom.dashboard-section,
 main > section.dashboard-section:first-of-type {
   background: var(--bg-band-alt);
@@ -1275,7 +1288,7 @@ main > section.dashboard-section:first-of-type {
 }
 
 [data-theme="dark"] .member-card:hover {
-  background: #2b251f;
+  background: #231c38;
 }
 
 .avatar-wrapper {
@@ -1283,7 +1296,7 @@ main > section.dashboard-section:first-of-type {
   height: 78px;
   border-radius: 50%;
   padding: 3px;
-  background: var(--karma-orange);
+  background: linear-gradient(135deg, var(--mu-purple), var(--mu-rose));
   border: 2.5px solid var(--border-ink);
   box-shadow: 2px 2px 0 var(--shadow-ink);
   overflow: hidden;
@@ -1312,14 +1325,14 @@ main > section.dashboard-section:first-of-type {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  background: var(--karma-gold);
+  background: var(--mu-lilac);
   color: var(--hard-ink);
   border: 1.5px solid var(--hard-ink);
   border-radius: var(--r-pill);
   padding: 3px 10px;
 }
 
-/* Karma Leaderboard (Modeled directly on Sahil's Scoreboard) */
+/* Karma Leaderboard */
 .leaderboard-column {
   position: sticky;
   top: 90px;
@@ -1339,15 +1352,15 @@ main > section.dashboard-section:first-of-type {
   align-items: center;
   gap: 12px;
   padding: 16px 20px;
-  background: var(--karma-orange);
-  color: var(--hard-ink);
+  background: var(--mu-purple);
+  color: var(--white);
   border-bottom: 3px solid var(--border-ink);
 }
 
 .leaderboard-header .column-title {
   margin: 0;
   font-size: 18px;
-  color: var(--hard-ink);
+  color: var(--white);
 }
 
 .leaderboard-header .column-title::after {
@@ -1360,9 +1373,10 @@ main > section.dashboard-section:first-of-type {
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.06em;
-  background: var(--hard-ink);
-  color: var(--karma-gold);
+  background: var(--mu-gold);
+  color: var(--hard-ink);
   padding: 4px 10px;
+  border: 1.5px solid var(--hard-ink);
   border-radius: var(--r-pill);
   white-space: nowrap;
 }
@@ -1402,12 +1416,12 @@ main > section.dashboard-section:first-of-type {
 }
 
 .leaderboard-row {
-  border-bottom: 1.5px solid rgba(17, 17, 17, 0.14);
+  border-bottom: 1.5px solid rgba(91, 33, 182, 0.14);
   transition: background-color 0.14s ease;
 }
 
 [data-theme="dark"] .leaderboard-row {
-  border-bottom-color: rgba(246, 233, 216, 0.12);
+  border-bottom-color: rgba(196, 181, 253, 0.12);
 }
 
 .leaderboard-row:last-child {
@@ -1415,7 +1429,7 @@ main > section.dashboard-section:first-of-type {
 }
 
 .leaderboard-row:hover {
-  background: rgba(242, 185, 106, 0.25);
+  background: rgba(124, 58, 237, 0.1);
 }
 
 .leaderboard-row td {
@@ -1424,7 +1438,7 @@ main > section.dashboard-section:first-of-type {
 }
 
 .leaderboard-row td:first-child {
-  background: var(--karma-gold);
+  background: var(--mu-lilac);
   color: var(--hard-ink);
   border-right: 2px solid var(--border-ink);
   text-align: center;
@@ -1441,17 +1455,23 @@ main > section.dashboard-section:first-of-type {
   font-weight: 800;
   font-size: 13px;
   background: var(--hard-ink);
-  color: var(--karma-gold);
+  color: var(--mu-gold);
 }
 
 .leaderboard-row:nth-child(1) .rank-badge {
-  background: var(--karma-orange);
+  background: var(--mu-gold);
   color: var(--hard-ink);
   border: 2px solid var(--hard-ink);
 }
 
 .leaderboard-row:nth-child(2) .rank-badge {
-  background: var(--karma-teal);
+  background: var(--mu-teal);
+  color: var(--hard-ink);
+  border: 2px solid var(--hard-ink);
+}
+
+.leaderboard-row:nth-child(3) .rank-badge {
+  background: var(--mu-rose);
   color: var(--hard-ink);
   border: 2px solid var(--hard-ink);
 }
@@ -1503,15 +1523,15 @@ main > section.dashboard-section:first-of-type {
 }
 
 .points-top {
-  color: var(--orange-deep);
+  color: var(--mu-purple-deep);
 }
 
 [data-theme="dark"] .points-top {
-  color: var(--karma-gold);
+  color: var(--mu-gold);
 }
 
 /* ==========================================================================
-   Our Journey Timeline (Dashed Connector + Gold Active 2026 Card)
+   Our Journey Timeline (Dashed Connector + Royal Violet Active 2026 Card)
    ========================================================================== */
 #timeline.dashboard-section {
   max-width: 1280px;
@@ -1566,41 +1586,45 @@ main > section.dashboard-section:first-of-type {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--karma-gold);
+  background: var(--mu-lilac);
   border: 3px solid var(--hard-ink);
   box-shadow: 2px 2px 0 var(--shadow-ink);
 }
 
-.timeline-item:nth-child(2) .timeline-dot { background: var(--karma-teal); }
-.timeline-item:nth-child(3) .timeline-dot { background: var(--karma-light); }
-.timeline-item:nth-child(4) .timeline-dot { background: var(--karma-teal); }
-.timeline-item:nth-child(5) .timeline-dot { background: var(--karma-orange); }
+.timeline-item:nth-child(2) .timeline-dot { background: var(--mu-teal); }
+.timeline-item:nth-child(3) .timeline-dot { background: var(--mu-gold); }
+.timeline-item:nth-child(4) .timeline-dot { background: var(--mu-rose); }
+.timeline-item:nth-child(5) .timeline-dot { background: var(--mu-purple); }
 
 .timeline-item:last-child {
-  background: var(--karma-gold);
-  color: var(--hard-ink);
+  background: var(--mu-purple-rich);
+  color: var(--white);
   border-color: var(--hard-ink);
   box-shadow: var(--shadow-1);
+}
+
+[data-theme="dark"] .timeline-item:last-child {
+  border-color: var(--mu-gold);
 }
 
 .timeline-date {
   font-family: var(--font-display);
   font-size: 24px;
   font-weight: 800;
-  color: var(--orange-deep);
+  color: var(--mu-purple-deep);
   line-height: 1;
 }
 
 .timeline-item:last-child .timeline-date {
-  color: var(--hard-ink);
+  color: var(--mu-gold);
 }
 
 [data-theme="dark"] .timeline-date {
-  color: var(--karma-gold);
+  color: #c4b5fd;
 }
 
 [data-theme="dark"] .timeline-item:last-child .timeline-date {
-  color: var(--hard-ink);
+  color: var(--mu-gold);
 }
 
 .timeline-desc {
@@ -1611,7 +1635,7 @@ main > section.dashboard-section:first-of-type {
 }
 
 .timeline-item:last-child .timeline-desc {
-  color: #261d12;
+  color: #f5f3ff;
 }
 
 /* ==========================================================================
@@ -1706,7 +1730,7 @@ main > section.dashboard-section:first-of-type {
 }
 
 /* ==========================================================================
-   Community Voices — Signature Sahil TEAL Contrasting Section Band
+   Community Voices — Complementary Mint-Teal Contrasting Band
    ========================================================================== */
 #voices.dashboard-section {
   background: var(--bg-band-teal);
@@ -1727,7 +1751,7 @@ main > section.dashboard-section:first-of-type {
 }
 
 [data-theme="dark"] #voices .column-title::after {
-  background: var(--karma-gold);
+  background: var(--mu-gold);
 }
 
 .voices-grid {
@@ -1754,20 +1778,20 @@ main > section.dashboard-section:first-of-type {
 
 .voice-card:nth-child(even) {
   background: var(--hard-ink);
-  color: var(--karma-light);
+  color: var(--white);
   border-color: var(--hard-ink);
-  box-shadow: 6px 6px 0 var(--karma-gold);
+  box-shadow: 6px 6px 0 var(--mu-purple);
 }
 
 [data-theme="dark"] .voice-card {
-  border-color: var(--karma-gold);
+  border-color: var(--border-ink);
   box-shadow: 6px 6px 0 #000000;
 }
 
 [data-theme="dark"] .voice-card:nth-child(even) {
-  background: #0d0c0b;
-  border-color: var(--karma-gold);
-  box-shadow: 6px 6px 0 var(--karma-orange);
+  background: #0d0a16;
+  border-color: var(--border-ink);
+  box-shadow: 6px 6px 0 var(--mu-purple);
 }
 
 .voice-card:hover {
@@ -1786,11 +1810,15 @@ main > section.dashboard-section:first-of-type {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--orange-deep);
+  color: var(--mu-purple-deep);
 }
 
 .voice-card:nth-child(even) .voice-author {
-  color: var(--karma-gold);
+  color: var(--mu-gold);
+}
+
+[data-theme="dark"] .voice-card:nth-child(odd) .voice-author {
+  color: #c4b5fd;
 }
 
 /* ==========================================================================
@@ -1857,7 +1885,7 @@ main > section.dashboard-section:first-of-type {
 }
 
 /* ==========================================================================
-   About Us 4 Pillars — Top Accent Borders (Sahil Prize-Card Style)
+   About Us 4 Pillars — Color-Coded Top Accent Stripes
    ========================================================================== */
 #about.dashboard-section {
   background: var(--bg-band-alt);
@@ -1876,18 +1904,18 @@ main > section.dashboard-section:first-of-type {
 .pillar-card {
   background: var(--bg-card);
   border: 2.5px solid var(--border-ink);
-  border-top: 8px solid var(--karma-orange);
+  border-top: 8px solid var(--mu-purple);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-1);
   padding: 24px 20px;
   transition: transform 0.15s var(--ease-snap), box-shadow 0.15s ease;
 }
 
-.pillar-card:nth-child(2) { border-top-color: var(--karma-teal); }
+.pillar-card:nth-child(2) { border-top-color: var(--mu-teal-deep); }
 .pillar-card:nth-child(3) { border-top-color: var(--hard-ink); }
-.pillar-card:nth-child(4) { border-top-color: var(--gold-deep); }
+.pillar-card:nth-child(4) { border-top-color: var(--mu-rose-deep); }
 
-[data-theme="dark"] .pillar-card:nth-child(3) { border-top-color: var(--karma-gold); }
+[data-theme="dark"] .pillar-card:nth-child(3) { border-top-color: var(--mu-gold); }
 
 .pillar-card:hover {
   transform: translate(-3px, -3px);
@@ -1910,7 +1938,7 @@ main > section.dashboard-section:first-of-type {
 }
 
 /* ==========================================================================
-   Genesis 3.0 Poster CTA Banner
+   Genesis 3.0 Poster CTA Banner (Royal Violet + Canary Gold Seal)
    ========================================================================== */
 .join-cta-section {
   max-width: 1280px;
@@ -1920,8 +1948,8 @@ main > section.dashboard-section:first-of-type {
 .join-cta-container {
   position: relative;
   overflow: hidden;
-  background: var(--karma-orange);
-  color: var(--hard-ink);
+  background: linear-gradient(150deg, var(--mu-purple) 0%, var(--mu-purple-deep) 100%);
+  color: var(--white);
   border: 3px solid var(--hard-ink);
   border-radius: var(--r-xl);
   box-shadow: var(--shadow-lg);
@@ -1933,7 +1961,7 @@ main > section.dashboard-section:first-of-type {
 }
 
 [data-theme="dark"] .join-cta-container {
-  border-color: var(--karma-gold);
+  border-color: var(--border-ink);
   box-shadow: 8px 8px 0 #000000;
 }
 
@@ -1948,9 +1976,10 @@ main > section.dashboard-section:first-of-type {
   font-weight: 800;
   letter-spacing: 0.08em;
   background: var(--hard-ink);
-  color: var(--karma-gold);
+  color: var(--mu-gold);
   padding: 5px 12px;
   border-radius: var(--r-pill);
+  border: 1.5px solid var(--mu-lilac);
   margin-bottom: 14px;
 }
 
@@ -1960,14 +1989,15 @@ main > section.dashboard-section:first-of-type {
   font-weight: 800;
   line-height: 1.04;
   letter-spacing: -0.03em;
-  color: var(--hard-ink);
+  color: var(--white);
+  text-shadow: 3px 3px 0 var(--hard-ink);
   margin-bottom: 12px;
 }
 
 .join-cta-desc {
   font-size: 16px;
-  font-weight: 600;
-  color: rgba(17, 17, 17, 0.88);
+  font-weight: 500;
+  color: #ede9fe;
   margin-bottom: 22px;
 }
 
@@ -1978,13 +2008,19 @@ main > section.dashboard-section:first-of-type {
   gap: 16px;
 }
 
+[data-theme="dark"] .join-cta-actions .btn-primary {
+  background: var(--hard-ink);
+  color: var(--white);
+  border-color: var(--white);
+}
+
 .join-cta-note {
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  background: var(--karma-light);
+  background: var(--mu-lilac-card);
   color: var(--hard-ink);
   border: 2px solid var(--hard-ink);
   box-shadow: 3px 3px 0 var(--hard-ink);
@@ -2000,7 +2036,8 @@ main > section.dashboard-section:first-of-type {
   width: 158px;
   height: 158px;
   border-radius: 50%;
-  background: var(--karma-gold);
+  background: var(--mu-gold);
+  color: var(--hard-ink);
   border: 3px solid var(--hard-ink);
   box-shadow: 6px 6px 0 var(--hard-ink);
   display: flex;
@@ -2042,11 +2079,11 @@ main > section.dashboard-section:first-of-type {
 }
 
 /* ==========================================================================
-   Site Footer — Solid Obsidian Poster Base (#111111)
+   Site Footer — Solid Obsidian Night Base (#0E0A17)
    ========================================================================== */
 .site-footer {
-  background: #111111;
-  color: var(--karma-cream);
+  background: #0e0a17;
+  color: #f5f3ff;
   border-top: 3px solid var(--border-ink);
   padding: 56px 24px 28px;
 }
@@ -2061,7 +2098,7 @@ main > section.dashboard-section:first-of-type {
   grid-template-columns: 1.3fr 1fr 1fr;
   gap: 36px;
   padding-bottom: 36px;
-  border-bottom: 1.5px solid rgba(255, 242, 225, 0.14);
+  border-bottom: 1.5px solid rgba(221, 214, 254, 0.16);
 }
 
 .footer-brand h3 {
@@ -2070,14 +2107,14 @@ main > section.dashboard-section:first-of-type {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: -0.02em;
-  color: var(--karma-orange);
-  text-shadow: 3px 3px 0 var(--orange-deep);
+  color: #a78bfa;
+  text-shadow: 3px 3px 0 var(--mu-purple-deep);
   margin-bottom: 10px;
 }
 
 .footer-brand p {
   font-size: 14px;
-  color: rgba(255, 242, 225, 0.78);
+  color: rgba(245, 243, 255, 0.78);
   max-width: 320px;
 }
 
@@ -2087,7 +2124,7 @@ main > section.dashboard-section:first-of-type {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--karma-gold);
+  color: var(--mu-gold);
   margin-bottom: 14px;
 }
 
@@ -2103,17 +2140,17 @@ main > section.dashboard-section:first-of-type {
   padding: 7px 13px;
   font-size: 13px;
   font-weight: 700;
-  background: #1b1b1b;
-  color: var(--karma-light);
-  border: 2px solid rgba(255, 242, 225, 0.22);
+  background: #1a1528;
+  color: #f5f3ff;
+  border: 2px solid rgba(196, 181, 253, 0.25);
   border-radius: 10px;
   transition: all 0.14s var(--ease-snap);
 }
 
 .footer-links a:hover, .site-footer ul a:hover {
-  background: var(--karma-orange);
-  color: var(--hard-ink);
-  border-color: var(--karma-orange);
+  background: var(--mu-purple);
+  color: var(--white);
+  border-color: var(--mu-purple);
   transform: translate(-1px, -1px);
 }
 
@@ -2123,16 +2160,16 @@ main > section.dashboard-section:first-of-type {
 }
 
 .site-footer .social-icon-btn {
-  background: #1b1b1b;
-  color: var(--karma-light);
-  border: 2px solid rgba(255, 242, 225, 0.3);
-  box-shadow: 3px 3px 0 var(--karma-orange);
+  background: #1a1528;
+  color: #f5f3ff;
+  border: 2px solid rgba(196, 181, 253, 0.35);
+  box-shadow: 3px 3px 0 var(--mu-purple);
 }
 
 .site-footer .social-icon-btn:hover {
-  background: var(--karma-gold);
+  background: var(--mu-gold);
   color: var(--hard-ink);
-  border-color: var(--karma-gold);
+  border-color: var(--mu-gold);
 }
 
 .footer-bottom {
@@ -2144,7 +2181,7 @@ main > section.dashboard-section:first-of-type {
   gap: 12px;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: rgba(255, 242, 225, 0.65);
+  color: rgba(245, 243, 255, 0.65);
 }
 
 /* ==========================================================================
