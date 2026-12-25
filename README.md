@@ -9,7 +9,7 @@ Welcome to the repository for the **MuLearn PRC (Providence College of Engineeri
 | File | Role | Notes / Cache Tag |
 | :--- | :--- | :--- |
 | [index.html](index.html) | Core layout & semantic section structure | Includes `<meta name="referrer" content="no-referrer">` for Google Drive thumbnails |
-| [style.css](style.css) | Neo-Brutalist Poster & Paper-Grid design system | `style.css?v=16` — MuLearn Purple palette + scrollable leaderboard + themes |
+| [style.css](style.css) | Neo-Brutalist Poster & Paper-Grid design system | `style.css?v=17` — MuLearn Purple palette + scrollable leaderboard + marquee tracks |
 | [app.js](app.js) | Theme switcher, mobile drawer, scroll-spy, GSAP reveals, Hero KPI sync, Events loader | `app.js?v=9` |
 | [execom.js](execom.js) | Renders the Execom Member grid dynamically from Google Sheets | `execom.js?v=5` |
 | [leaderboard.js](leaderboard.js) | Renders sorted Karma rankings & total chapter Karma from Google Sheets | `leaderboard.js?v=5` |
