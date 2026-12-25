@@ -163,6 +163,14 @@ main.main-content {
   white-space: nowrap;
 }
 
+.btn-primary svg {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-primary:hover svg {
+  transform: translateX(4px);
+}
+
 .btn-primary {
   background: var(--hard-ink);
   color: var(--white);
@@ -170,7 +178,7 @@ main.main-content {
 }
 
 .btn-primary:hover {
-  transform: translate(-2px, -2px);
+  transform: translate(-2px, -3px);
   box-shadow: 6px 6px 0 var(--mu-gold);
 }
 
@@ -243,6 +251,27 @@ main.main-content {
 
 .navbar-header.scrolled {
   box-shadow: 0 5px 0 rgba(91, 33, 182, 0.16);
+}
+
+/* Top Reading Scroll Progress Strip */
+.scroll-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 4px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 20;
+}
+
+.scroll-progress-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+  background: linear-gradient(90deg, var(--mu-purple), var(--mu-teal), var(--mu-gold), var(--mu-rose));
+  will-change: transform;
 }
 
 .navbar-container {
@@ -535,6 +564,7 @@ main.main-content {
   inset: 14px;
   border-radius: 50%;
   border: 2.5px dashed var(--hard-ink);
+  animation: spinSlow 42s linear infinite;
 }
 
 .hero-ring {
@@ -542,6 +572,7 @@ main.main-content {
   border-radius: 50%;
   border: 3px solid var(--hard-ink);
   pointer-events: none;
+  animation: ringFloat 7s ease-in-out infinite;
 }
 
 .hero-ring.r1 {
@@ -560,6 +591,7 @@ main.main-content {
   bottom: 84px;
   background: var(--mu-rose);
   box-shadow: 3px 3px 0 var(--hard-ink);
+  animation-delay: -3.2s;
 }
 
 .hero-coin {
@@ -843,6 +875,7 @@ main.main-content {
   letter-spacing: 0.02em;
   transform: rotate(5deg);
   box-shadow: 4px 4px 0 var(--hard-ink);
+  animation: burstWobble 4.5s ease-in-out infinite;
 }
 
 .coin-burst small {
@@ -864,6 +897,9 @@ main.main-content {
 
 .hero-squiggle path {
   stroke: var(--mu-gold);
+  stroke-dasharray: 240;
+  stroke-dashoffset: 0;
+  animation: squiggleDraw 1.2s var(--ease-snap) forwards;
 }
 
 .blob-frame-container {
@@ -948,6 +984,12 @@ main.main-content {
   padding: 14px 16px;
   box-shadow: var(--shadow-1);
   transform: rotate(2deg);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+
+.hero-mini-card:hover {
+  transform: rotate(0.4deg) translateY(-4px);
+  box-shadow: var(--shadow-lg);
 }
 
 [data-theme="dark"] .hero-mini-card {
@@ -1021,7 +1063,9 @@ main.main-content {
 .hero-mini-card .mini-progress i {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, var(--mu-purple) 0%, var(--mu-rose) 100%);
+  background: linear-gradient(90deg, var(--mu-purple), var(--mu-rose), var(--mu-gold), var(--mu-purple));
+  background-size: 200% 100%;
+  animation: progressShimmer 3.2s linear infinite;
 }
 
 .hero-mini-card .karma-line {
@@ -1232,6 +1276,9 @@ main.main-content {
   background: var(--mu-purple);
   border-radius: 99px;
   margin-top: 10px;
+  transform-origin: left center;
+  transform: scaleX(var(--title-pop, 1));
+  will-change: transform;
 }
 
 [data-theme="dark"] .column-title::after {
@@ -1241,6 +1288,7 @@ main.main-content {
 [style*="text-align: center"] .column-title::after {
   margin-left: auto;
   margin-right: auto;
+  transform-origin: center center;
 }
 
 /* Dashboard (Execom + Leaderboard) sits on Deep Lavender Band */
@@ -1278,11 +1326,11 @@ main > section.dashboard-section:first-of-type {
   align-items: center;
   text-align: center;
   gap: 10px;
-  transition: transform 0.16s var(--ease-snap), box-shadow 0.16s var(--ease-snap), background-color 0.16s ease;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s var(--ease-snap), background-color 0.16s ease;
 }
 
 .member-card:hover {
-  transform: translate(-3px, -3px);
+  transform: translate(-3px, -5px);
   box-shadow: var(--shadow-1);
   background: var(--white);
 }
@@ -1301,6 +1349,11 @@ main > section.dashboard-section:first-of-type {
   box-shadow: 2px 2px 0 var(--shadow-ink);
   overflow: hidden;
   flex-shrink: 0;
+  transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.member-card:hover .avatar-wrapper {
+  transform: scale(1.07) rotate(-4deg);
 }
 
 .avatar-wrapper img, .member-avatar {
@@ -1330,6 +1383,12 @@ main > section.dashboard-section:first-of-type {
   border: 1.5px solid var(--hard-ink);
   border-radius: var(--r-pill);
   padding: 3px 10px;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.16s ease;
+}
+
+.member-card:hover .member-role {
+  background: var(--mu-gold);
+  transform: scale(1.05);
 }
 
 /* Karma Leaderboard */
@@ -1619,7 +1678,7 @@ main > section.dashboard-section:first-of-type {
 }
 
 .timeline-item:hover {
-  transform: translate(-2px, -2px);
+  transform: translate(-3px, -5px);
   box-shadow: var(--shadow-1);
 }
 
@@ -1633,6 +1692,11 @@ main > section.dashboard-section:first-of-type {
   background: var(--mu-lilac);
   border: 3px solid var(--hard-ink);
   box-shadow: 2px 2px 0 var(--shadow-ink);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.timeline-item:hover .timeline-dot {
+  transform: scale(1.22) rotate(8deg);
 }
 
 .timeline-item:nth-child(2) .timeline-dot { background: var(--mu-teal); }
@@ -1822,7 +1886,7 @@ main > section.dashboard-section:first-of-type {
   flex-direction: column;
   justify-content: space-between;
   gap: 16px;
-  transition: transform 0.15s var(--ease-snap), box-shadow 0.15s ease;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
 }
 
 .voice-card:nth-child(even) {
@@ -1844,7 +1908,13 @@ main > section.dashboard-section:first-of-type {
 }
 
 .voice-card:hover {
-  transform: translate(-2px, -3px);
+  transform: translate(-3px, -5px) rotate(-1deg);
+  box-shadow: 8px 8px 0 var(--hard-ink);
+}
+
+.voice-card:nth-child(even):hover {
+  transform: translate(-3px, -5px) rotate(1deg);
+  box-shadow: 8px 8px 0 var(--mu-purple);
 }
 
 .voice-quote {
@@ -2114,6 +2184,12 @@ main > section.dashboard-section:first-of-type {
   text-align: center;
   position: relative;
   transform: rotate(-6deg);
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+
+.cta-emblem-ring:hover {
+  transform: rotate(5deg) scale(1.08);
+  box-shadow: 9px 9px 0 var(--hard-ink);
 }
 
 .cta-emblem-ring::before {
@@ -2286,6 +2362,26 @@ main > section.dashboard-section:first-of-type {
 
 @keyframes spinSlow {
   to { transform: rotate(360deg); }
+}
+
+@keyframes ringFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10px) scale(1.06); }
+}
+
+@keyframes burstWobble {
+  0%, 100% { transform: rotate(5deg) translateY(0); }
+  50% { transform: rotate(8deg) translateY(-5px); }
+}
+
+@keyframes squiggleDraw {
+  from { stroke-dashoffset: 240; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes progressShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
 }
 
 /* ==========================================================================
@@ -2480,11 +2576,20 @@ main > section.dashboard-section:first-of-type {
     scale: none !important;
   }
 
+  .column-title::after {
+    transform: scaleX(1) !important;
+  }
+
   .ticker-track,
   .events-track,
   #eventsTrack,
   .scrolling-track,
   .hero-coin,
+  .hero-ring,
+  .hero-sun::after,
+  .coin-burst,
+  .hero-squiggle path,
+  .hero-mini-card .mini-progress i,
   .cta-emblem-ring::before {
     animation: none !important;
   }
