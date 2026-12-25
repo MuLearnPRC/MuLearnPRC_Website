@@ -2350,6 +2350,10 @@ main > section.dashboard-section:first-of-type {
     padding: 0 16px;
   }
 
+  .dashboard-section {
+    padding-inline: 16px;
+  }
+
   .hero-sun,
   .hero-ring,
   .hero-coin {
@@ -2415,11 +2419,26 @@ main > section.dashboard-section:first-of-type {
 
   .leaderboard-table th,
   .leaderboard-row td {
-    padding: 10px 10px;
+    padding: 9px 7px;
+  }
+
+  .leaderboard-table th.col-points,
+  .leaderboard-row td:last-child {
+    padding-right: 12px;
   }
 
   .leaderboard-row td:first-child {
-    width: 44px;
+    width: 40px;
+  }
+
+  .lb-avatar {
+    width: 28px;
+    height: 28px;
+    font-size: 10.5px;
+  }
+
+  .lb-member-info {
+    gap: 8px;
   }
 
   .leaderboard-card::after {
