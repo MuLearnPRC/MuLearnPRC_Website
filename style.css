@@ -1888,11 +1888,12 @@ main > section.dashboard-section:first-of-type {
   display: flex;
   gap: 16px;
   width: max-content;
-  animation: galleryScrollLeft 44s linear infinite;
+  animation: scrollLeft 44s linear infinite;
+  will-change: transform;
 }
 
 .scrolling-wrapper.reverse .scrolling-track {
-  animation: galleryScrollRight 46s linear infinite;
+  animation: scrollRight 46s linear infinite;
 }
 
 .scrolling-wrapper:hover .scrolling-track {
@@ -2241,12 +2242,12 @@ main > section.dashboard-section:first-of-type {
   to { transform: translateX(-50%); }
 }
 
-@keyframes galleryScrollLeft {
+@keyframes scrollLeft {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
 
-@keyframes galleryScrollRight {
+@keyframes scrollRight {
   from { transform: translateX(-50%); }
   to { transform: translateX(0); }
 }
