@@ -84,6 +84,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileNavLinks = document.querySelectorAll('.mobile-nav-item');
 
   const updateActiveLink = () => {
+    const headerEl = document.querySelector('.navbar-header');
+    if (headerEl) {
+      headerEl.classList.toggle('scrolled', window.scrollY > 12);
+    }
+
     const scrollPosition = window.scrollY + 120; // Offset for sticky navbar
 
     // Explicitly define all sections in their vertical page order
@@ -206,93 +211,105 @@ document.addEventListener('DOMContentLoaded', () => {
     observer.observe(leaderboardTable);
   }
 
-  // --- Rich Editorial Motion (3D Hero Tilt, Spotlight Glows & GSAP Choreography) ---
+  // --- Neo-Brutalist Motion Choreography & Live KPI Mirror ---
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
 
-  // 1. Hero 3D Perspective Tilt Card
+  // 1. Live mirror Google Sheet stats into Hero compact KPIs
+  const heroStatMembers = document.getElementById('hero-stat-members');
+  const statsMemberCount = document.getElementById('stats-member-count');
+  const heroStatKarma = document.getElementById('hero-stat-karma');
+  const statsTotalKarma = document.getElementById('stats-total-karma');
+
+  const syncHeroStats = () => {
+    if (heroStatMembers && statsMemberCount) {
+      const mVal = parseInt(String(statsMemberCount.textContent).replace(/,/g, ''), 10);
+      if (!isNaN(mVal) && mVal > 0) heroStatMembers.textContent = mVal;
+    }
+    if (heroStatKarma && statsTotalKarma) {
+      const kVal = parseInt(String(statsTotalKarma.textContent).replace(/,/g, ''), 10);
+      if (!isNaN(kVal) && kVal > 0) {
+        heroStatKarma.textContent = kVal >= 1000 ? `${Math.floor(kVal / 1000)}K+` : `${kVal}`;
+      }
+    }
+  };
+
+  if (window.MutationObserver) {
+    [statsMemberCount, statsTotalKarma].forEach(node => {
+      if (!node) return;
+      new MutationObserver(syncHeroStats).observe(node, { childList: true, characterData: true, subtree: true });
+    });
+  }
+  syncHeroStats();
+
+  // 2. Crisp Tactile Poster Frame Tilt
   const heroTiltCard = document.getElementById('heroTiltCard');
   if (heroTiltCard && isFinePointer && !prefersReducedMotion) {
     heroTiltCard.addEventListener('pointermove', (e) => {
       const rect = heroTiltCard.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
-      const rx = ((y - rect.height / 2) / (rect.height / 2)) * -7;
-      const ry = ((x - rect.width / 2) / (rect.width / 2)) * 7;
-      heroTiltCard.style.setProperty('--rx', rx.toFixed(2) + 'deg');
-      heroTiltCard.style.setProperty('--ry', ry.toFixed(2) + 'deg');
-      heroTiltCard.style.setProperty('--glare-x', ((x / rect.width) * 100).toFixed(1) + '%');
-      heroTiltCard.style.setProperty('--glare-y', ((y / rect.height) * 100).toFixed(1) + '%');
+      const rx = ((y - rect.height / 2) / (rect.height / 2)) * -4;
+      const ry = ((x - rect.width / 2) / (rect.width / 2)) * 4;
+      heroTiltCard.style.transform = `perspective(900px) rotate(-1.2deg) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
     });
 
     heroTiltCard.addEventListener('pointerleave', () => {
-      heroTiltCard.style.setProperty('--rx', '0deg');
-      heroTiltCard.style.setProperty('--ry', '0deg');
+      heroTiltCard.style.transform = '';
     });
   }
 
-  // 2. Subtle Radial Cursor Spotlight on Surface Cards
-  if (isFinePointer && !prefersReducedMotion) {
-    let rafPending = false;
-    let lastEvent = null;
-
-    document.addEventListener('pointermove', (e) => {
-      lastEvent = e;
-      if (rafPending) return;
-      rafPending = true;
-      requestAnimationFrame(() => {
-        rafPending = false;
-        if (!lastEvent || !lastEvent.target || typeof lastEvent.target.closest !== 'function') return;
-        const card = lastEvent.target.closest('.member-card, .voice-card, .pillar-card, .stat-item');
-        if (!card) return;
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (lastEvent.clientX - rect.left).toFixed(1) + 'px');
-        card.style.setProperty('--my', (lastEvent.clientY - rect.top).toFixed(1) + 'px');
-      });
-    }, { passive: true });
-  }
-
-  // 3. GSAP + ScrollTrigger Staggered Section Choreography
+  // 3. GSAP + ScrollTrigger Snappy Neo-Brutalist Reveals
   if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
     gsap.registerPlugin(ScrollTrigger);
 
-    // Hero staggered entrance
-    gsap.from('.hero-badge, .hero-heading, .hero-subtext, .hero-ctas, .hero-socials, #heroTiltCard', {
-      y: 22,
+    // Snappy Sahil-style vertical rise entrance
+    gsap.from('.hero-badge, .hero-heading, .hero-subtext, .hero-meta, .hero-ctas, .hero-socials, .hero-stats', {
+      y: 18,
       opacity: 0,
-      duration: 0.72,
-      stagger: 0.08,
+      duration: 0.48,
+      stagger: 0.06,
       ease: 'power3.out',
       clearProps: 'transform,opacity'
     });
 
-    const revealOnScroll = (selector, stagger = 0.08, yOffset = 26) => {
+    gsap.from('.coin-burst, #heroTiltCard, .hero-mini-card', {
+      y: 22,
+      opacity: 0,
+      duration: 0.55,
+      stagger: 0.09,
+      delay: 0.14,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity'
+    });
+
+    const revealOnScroll = (selector, stagger = 0.06, yOffset = 18) => {
       const els = document.querySelectorAll(selector);
       if (!els.length) return;
       gsap.from(els, {
         y: yOffset,
         opacity: 0,
-        duration: 0.65,
+        duration: 0.46,
         stagger,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: els[0].parentElement || els[0],
-          start: 'top 86%',
+          start: 'top 88%',
           once: true
         }
       });
     };
 
-    revealOnScroll('.manifesto-container', 0, 28);
-    revealOnScroll('.stat-item', 0.08, 20);
-    revealOnScroll('.leaderboard-card', 0, 24);
-    revealOnScroll('.timeline-item', 0.09, 22);
-    revealOnScroll('.voice-card', 0.08, 24);
-    revealOnScroll('.pillar-card', 0.08, 24);
-    revealOnScroll('.join-cta-container', 0, 26);
+    revealOnScroll('.manifesto-container', 0, 18);
+    revealOnScroll('.stat-item', 0.06, 16);
+    revealOnScroll('.leaderboard-card', 0, 18);
+    revealOnScroll('.timeline-item', 0.07, 18);
+    revealOnScroll('.voice-card', 0.07, 18);
+    revealOnScroll('.pillar-card', 0.07, 18);
+    revealOnScroll('.join-cta-container', 0, 20);
 
-    // Animate dynamically injected Execom cards once loaded from CSV
+    // Animate Execom cards & refresh ScrollTrigger offsets once live CSVs populate
     const execomGrid = document.getElementById('execom-cards-container');
     if (execomGrid) {
       const execomObserver = new MutationObserver(() => {
@@ -300,10 +317,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (cards.length > 0) {
           execomObserver.disconnect();
           gsap.from(cards, {
-            y: 18,
+            y: 14,
             opacity: 0,
-            duration: 0.5,
-            stagger: { amount: 0.45, from: 'start' },
+            duration: 0.42,
+            stagger: { amount: 0.35, from: 'start' },
             ease: 'power2.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
@@ -312,9 +329,21 @@ document.addEventListener('DOMContentLoaded', () => {
               once: true
             }
           });
+          ScrollTrigger.refresh();
         }
       });
       execomObserver.observe(execomGrid, { childList: true });
+    }
+
+    const lbBody = document.getElementById('leaderboard-body');
+    if (lbBody) {
+      const lbObserver = new MutationObserver(() => {
+        if (lbBody.children.length > 0) {
+          lbObserver.disconnect();
+          ScrollTrigger.refresh();
+        }
+      });
+      lbObserver.observe(lbBody, { childList: true });
     }
   }
 
