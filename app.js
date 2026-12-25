@@ -254,11 +254,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. GSAP + ScrollTrigger Snappy Neo-Brutalist Reveals
+  // 3. GSAP + ScrollTrigger Scrubbed Bidirectional Pop-Up Reveals
   if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
     gsap.registerPlugin(ScrollTrigger);
 
-    // Snappy Sahil-style vertical rise entrance
+    // Snappy initial above-the-fold Hero entrance
     gsap.from('.hero-badge, .hero-heading, .hero-subtext, .hero-meta, .hero-ctas, .hero-socials, .hero-stats', {
       y: 18,
       opacity: 0,
@@ -278,51 +278,72 @@ document.addEventListener('DOMContentLoaded', () => {
       clearProps: 'transform,opacity'
     });
 
-    const revealOnScroll = (selector, stagger = 0.06, yOffset = 18) => {
+    const attachScrollPop = (selector, opts = {}) => {
+      const {
+        startPct = 95,
+        endPct = 65,
+        staggerStep = 3,
+        columns = 4,
+        scrub = 0.35,
+        triggerSelector = null
+      } = opts;
+
       const els = document.querySelectorAll(selector);
       if (!els.length) return;
-      gsap.from(els, {
-        y: yOffset,
-        opacity: 0,
-        duration: 0.46,
-        stagger,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: els[0].parentElement || els[0],
-          start: 'top 88%',
-          once: true
-        }
+
+      els.forEach((el, idx) => {
+        if (el.dataset.scrollPopBound) return;
+        el.dataset.scrollPopBound = '1';
+        el.classList.add('scroll-pop-ready');
+
+        const state = { pop: 0 };
+        const applyPop = (val) => {
+          state.pop = val;
+          el.style.setProperty('--pop', val.toFixed(4));
+        };
+        applyPop(0);
+
+        const slot = columns > 1 ? (idx % columns) : 0;
+        const sPct = Math.max(70, startPct - slot * staggerStep);
+        const ePct = Math.max(40, endPct - slot * staggerStep);
+        const triggerEl = triggerSelector ? (el.closest(triggerSelector) || el) : el;
+
+        gsap.to(state, {
+          pop: 1,
+          ease: 'none',
+          onUpdate: () => el.style.setProperty('--pop', state.pop.toFixed(4)),
+          scrollTrigger: {
+            trigger: triggerEl,
+            start: `top ${sPct}%`,
+            end: `top ${ePct}%`,
+            scrub,
+            invalidateOnRefresh: true,
+            onRefresh: (self) => applyPop(self.progress)
+          }
+        });
       });
     };
 
-    revealOnScroll('.manifesto-container', 0, 18);
-    revealOnScroll('.stat-item', 0.06, 16);
-    revealOnScroll('.leaderboard-card', 0, 18);
-    revealOnScroll('.timeline-item', 0.07, 18);
-    revealOnScroll('.voice-card', 0.07, 18);
-    revealOnScroll('.pillar-card', 0.07, 18);
-    revealOnScroll('.join-cta-container', 0, 20);
+    attachScrollPop('.manifesto-container', { startPct: 93, endPct: 60, columns: 1 });
+    attachScrollPop('.stat-item', { startPct: 95, endPct: 64, staggerStep: 3, columns: 4 });
+    attachScrollPop('.leaderboard-card', { startPct: 92, endPct: 62, columns: 1, triggerSelector: '.dashboard-grid' });
+    attachScrollPop('.timeline-item', { startPct: 95, endPct: 66, staggerStep: 2.5, columns: 5 });
+    attachScrollPop('.voice-card', { startPct: 95, endPct: 65, staggerStep: 3, columns: 4 });
+    attachScrollPop('.pillar-card', { startPct: 95, endPct: 65, staggerStep: 3, columns: 4 });
+    attachScrollPop('.join-cta-container', { startPct: 96, endPct: 66, columns: 1 });
 
-    // Animate Execom cards & refresh ScrollTrigger offsets once live CSVs populate
+    // Bind dynamically injected Execom cards & refresh ScrollTrigger offsets once live CSVs populate
     const execomGrid = document.getElementById('execom-cards-container');
     if (execomGrid) {
       const execomObserver = new MutationObserver(() => {
         const cards = execomGrid.querySelectorAll('.member-card');
         if (cards.length > 0) {
           execomObserver.disconnect();
-          gsap.from(cards, {
-            y: 14,
-            opacity: 0,
-            duration: 0.42,
-            stagger: { amount: 0.35, from: 'start' },
-            ease: 'power2.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: execomGrid,
-              start: 'top 88%',
-              once: true
-            }
+          attachScrollPop('#execom-cards-container .member-card', {
+            startPct: 96,
+            endPct: 68,
+            staggerStep: 3,
+            columns: 3
           });
           ScrollTrigger.refresh();
         }
