@@ -7,8 +7,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const themeToggles = [document.getElementById('themeToggle'), document.getElementById('mobileThemeToggle')];
   
   const updateThemeUI = (theme) => {
-    const sunSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="#6e0e9e"><circle cx="12" cy="12" r="9"/></svg>`;
-    const moonSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="#6e0e9e"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+    const sunSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>`;
+    const moonSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
     
     const icon = theme === 'dark' ? sunSvg : moonSvg;
     const text = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
@@ -169,20 +169,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const karmaPoints = document.querySelectorAll('.lb-points');
   
   const animateCountUp = (element) => {
-    const target = parseInt(element.innerText, 10);
+    const raw = String(element.innerText || '').replace(/,/g, '');
+    const target = parseInt(raw, 10);
     if (isNaN(target)) return;
     
     let count = 0;
     const duration = 1200; // ms
-    const increment = Math.ceil(target / (duration / 16)); // ~60fps
+    const increment = Math.max(1, Math.ceil(target / (duration / 16))); // ~60fps
     
     const timer = setInterval(() => {
       count += increment;
       if (count >= target) {
-        element.innerText = target;
+        element.innerText = target.toLocaleString();
         clearInterval(timer);
       } else {
-        element.innerText = count;
+        element.innerText = count.toLocaleString();
       }
     }, 16);
   };
@@ -205,37 +206,116 @@ document.addEventListener('DOMContentLoaded', () => {
     observer.observe(leaderboardTable);
   }
 
-  // --- Continuous Background Video Looping (Ping-Pong Playback) ---
-  const video = document.getElementById('scrollVideo');
-  
-  if (video) {
-    const loadVideoForTheme = (theme) => {
-      const folder = theme === 'dark' ? 'Darkmode' : 'Lightmode';
-      const videoPath = `assets/${folder}/${folder}_smooth.mp4`;
-      
-      // Smooth crossfade on theme change
-      video.style.opacity = '0';
-      setTimeout(() => {
-        video.src = videoPath;
-        video.load();
-        const playPromise = video.play();
-        if (playPromise !== undefined) {
-          playPromise.catch(err => {
-            console.log("Autoplay notification:", err);
-          });
+  // --- Rich Editorial Motion (3D Hero Tilt, Spotlight Glows & GSAP Choreography) ---
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+
+  // 1. Hero 3D Perspective Tilt Card
+  const heroTiltCard = document.getElementById('heroTiltCard');
+  if (heroTiltCard && isFinePointer && !prefersReducedMotion) {
+    heroTiltCard.addEventListener('pointermove', (e) => {
+      const rect = heroTiltCard.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const rx = ((y - rect.height / 2) / (rect.height / 2)) * -7;
+      const ry = ((x - rect.width / 2) / (rect.width / 2)) * 7;
+      heroTiltCard.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+      heroTiltCard.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+      heroTiltCard.style.setProperty('--glare-x', ((x / rect.width) * 100).toFixed(1) + '%');
+      heroTiltCard.style.setProperty('--glare-y', ((y / rect.height) * 100).toFixed(1) + '%');
+    });
+
+    heroTiltCard.addEventListener('pointerleave', () => {
+      heroTiltCard.style.setProperty('--rx', '0deg');
+      heroTiltCard.style.setProperty('--ry', '0deg');
+    });
+  }
+
+  // 2. Subtle Radial Cursor Spotlight on Surface Cards
+  if (isFinePointer && !prefersReducedMotion) {
+    let rafPending = false;
+    let lastEvent = null;
+
+    document.addEventListener('pointermove', (e) => {
+      lastEvent = e;
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(() => {
+        rafPending = false;
+        if (!lastEvent || !lastEvent.target || typeof lastEvent.target.closest !== 'function') return;
+        const card = lastEvent.target.closest('.member-card, .voice-card, .pillar-card, .stat-item');
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (lastEvent.clientX - rect.left).toFixed(1) + 'px');
+        card.style.setProperty('--my', (lastEvent.clientY - rect.top).toFixed(1) + 'px');
+      });
+    }, { passive: true });
+  }
+
+  // 3. GSAP + ScrollTrigger Staggered Section Choreography
+  if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero staggered entrance
+    gsap.from('.hero-badge, .hero-heading, .hero-subtext, .hero-ctas, .hero-socials, #heroTiltCard', {
+      y: 22,
+      opacity: 0,
+      duration: 0.72,
+      stagger: 0.08,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity'
+    });
+
+    const revealOnScroll = (selector, stagger = 0.08, yOffset = 26) => {
+      const els = document.querySelectorAll(selector);
+      if (!els.length) return;
+      gsap.from(els, {
+        y: yOffset,
+        opacity: 0,
+        duration: 0.65,
+        stagger,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: els[0].parentElement || els[0],
+          start: 'top 86%',
+          once: true
         }
-        video.style.opacity = '1';
-      }, 200);
+      });
     };
 
-    // Initialize with current theme
-    const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
-    loadVideoForTheme(currentTheme);
+    revealOnScroll('.manifesto-container', 0, 28);
+    revealOnScroll('.stat-item', 0.08, 20);
+    revealOnScroll('.leaderboard-card', 0, 24);
+    revealOnScroll('.timeline-item', 0.09, 22);
+    revealOnScroll('.voice-card', 0.08, 24);
+    revealOnScroll('.pillar-card', 0.08, 24);
+    revealOnScroll('.join-cta-container', 0, 26);
 
-    // Listen for theme changes from the toggle buttons
-    window.addEventListener('themeChanged', (e) => {
-      loadVideoForTheme(e.detail);
-    });
+    // Animate dynamically injected Execom cards once loaded from CSV
+    const execomGrid = document.getElementById('execom-cards-container');
+    if (execomGrid) {
+      const execomObserver = new MutationObserver(() => {
+        const cards = execomGrid.querySelectorAll('.member-card');
+        if (cards.length > 0) {
+          execomObserver.disconnect();
+          gsap.from(cards, {
+            y: 18,
+            opacity: 0,
+            duration: 0.5,
+            stagger: { amount: 0.45, from: 'start' },
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: execomGrid,
+              start: 'top 88%',
+              once: true
+            }
+          });
+        }
+      });
+      execomObserver.observe(execomGrid, { childList: true });
+    }
   }
 
   // --- Scalable Adaptive Bento Events Renderer ---
