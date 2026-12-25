@@ -2443,7 +2443,21 @@ main > section.dashboard-section:first-of-type {
   }
 }
 
+/* Scroll-Scrubbed Pop-Up Layer (Independent of :hover transforms) */
+.scroll-pop-ready {
+  opacity: var(--pop, 1);
+  translate: 0 calc((1 - var(--pop, 1)) * 44px);
+  scale: calc(0.9 + var(--pop, 1) * 0.1);
+  will-change: opacity, translate, scale;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .scroll-pop-ready {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+  }
+
   .ticker-track,
   .events-track,
   #eventsTrack,
