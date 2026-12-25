@@ -473,4 +473,169 @@ document.addEventListener('DOMContentLoaded', () => {
 
   loadEventsPhotosFromSheet();
   window.renderEventsGallery = renderEventsGallery;
+
+  // --- Interactive Click-and-Drag / Touch-Swipe Marquees (Events & Gallery) ---
+  const initDraggableMarquees = () => {
+    const wrapOffset = (val, loopW) => {
+      if (!loopW || loopW <= 0) return 0;
+      let v = val % loopW;
+      if (v > 0) v -= loopW;
+      return v;
+    };
+
+    const bindMarquee = (wrapper) => {
+      const track = wrapper.querySelector('.scrolling-track');
+      if (!wrapper || !track || wrapper.dataset.marqueeBound === '1') return;
+      wrapper.dataset.marqueeBound = '1';
+
+      const inlineAnim = track.style.animationName || '';
+      const compAnim = getComputedStyle(track).animationName || '';
+      const isRight = wrapper.classList.contains('reverse') || inlineAnim.includes('Right') || compAnim.includes('Right');
+      const durSec = parseFloat(track.style.animationDuration || getComputedStyle(track).animationDuration) || 44;
+
+      track.classList.add('is-js-marquee');
+
+      let loopW = 0;
+      let offset = 0;
+      let initializedPos = false;
+      let isDragging = false;
+      let hovered = false;
+      let dragStartX = 0;
+      let dragLastX = 0;
+      let dragLastTime = 0;
+      let velocityPxPerSec = 0;
+      let momentumVx = 0;
+      let activePointerId = null;
+
+      const measureLoop = () => {
+        const count = track.children.length;
+        const half = Math.floor(count / 2);
+        let w = 0;
+        if (half >= 1 && track.children[half]) {
+          w = track.children[half].offsetLeft;
+        }
+        if (!w || w <= 0) {
+          w = track.scrollWidth / 2;
+        }
+        if (w > 0) {
+          loopW = w;
+          if (!initializedPos) {
+            offset = isRight ? -loopW * 0.5 : 0;
+            initializedPos = true;
+          } else {
+            offset = wrapOffset(offset, loopW);
+          }
+          track.style.transform = `translate3d(${offset.toFixed(2)}px, 0, 0)`;
+        }
+      };
+
+      measureLoop();
+
+      // Re-measure when images decode or container resizes (critical for zero-crop aspect sizing)
+      if (window.ResizeObserver) {
+        new ResizeObserver(() => measureLoop()).observe(track);
+      }
+      track.addEventListener('load', () => measureLoop(), true);
+
+      // Reset cleanly when dynamic CSVs replace children inside #eventsTrack
+      new MutationObserver(() => {
+        initializedPos = false;
+        measureLoop();
+      }).observe(track, { childList: true });
+
+      wrapper.addEventListener('dragstart', (e) => e.preventDefault());
+
+      wrapper.addEventListener('pointerenter', () => { hovered = true; });
+      wrapper.addEventListener('pointerleave', () => { hovered = false; });
+
+      wrapper.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        isDragging = true;
+        activePointerId = e.pointerId;
+        dragStartX = e.clientX;
+        dragLastX = e.clientX;
+        dragLastTime = performance.now();
+        velocityPxPerSec = 0;
+        momentumVx = 0;
+        wrapper.classList.add('is-dragging');
+        if (e.pointerType === 'mouse') e.preventDefault();
+        try {
+          wrapper.setPointerCapture(e.pointerId);
+        } catch (_) {}
+      });
+
+      const handleMove = (e) => {
+        if (!isDragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+        const now = performance.now();
+        const dxStep = e.clientX - dragLastX;
+        const dt = Math.max(8, now - dragLastTime);
+
+        const instVel = (dxStep / dt) * 1000;
+        velocityPxPerSec = velocityPxPerSec * 0.55 + Math.max(-2400, Math.min(2400, instVel)) * 0.45;
+
+        dragLastX = e.clientX;
+        dragLastTime = now;
+
+        if (!loopW) measureLoop();
+        offset = wrapOffset(offset + dxStep, loopW);
+        track.style.transform = `translate3d(${offset.toFixed(2)}px, 0, 0)`;
+      };
+
+      const endDrag = (e) => {
+        if (!isDragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+        isDragging = false;
+        wrapper.classList.remove('is-dragging');
+        try {
+          wrapper.releasePointerCapture(e.pointerId);
+        } catch (_) {}
+        activePointerId = null;
+        // Carry over inertial flick momentum if user dragged actively
+        if (Math.abs(dragLastX - dragStartX) > 4 && Math.abs(velocityPxPerSec) > 35) {
+          momentumVx = velocityPxPerSec;
+        }
+      };
+
+      wrapper.addEventListener('pointermove', handleMove);
+      wrapper.addEventListener('pointerup', endDrag);
+      wrapper.addEventListener('pointercancel', endDrag);
+
+      let lastFrame = performance.now();
+      const stepFrame = (now) => {
+        if (!wrapper.isConnected) return;
+        const dt = Math.min(0.05, Math.max(0, (now - lastFrame) / 1000));
+        lastFrame = now;
+
+        if (!loopW) measureLoop();
+
+        if (!isDragging && loopW > 0) {
+          if (Math.abs(momentumVx) > 12) {
+            offset = wrapOffset(offset + momentumVx * dt, loopW);
+            momentumVx *= Math.pow(0.92, dt * 60);
+            track.style.transform = `translate3d(${offset.toFixed(2)}px, 0, 0)`;
+          } else if (!hovered && !prefersReducedMotion) {
+            const baseSpeed = loopW / durSec;
+            const signedSpeed = isRight ? baseSpeed : -baseSpeed;
+            offset = wrapOffset(offset + signedSpeed * dt, loopW);
+            track.style.transform = `translate3d(${offset.toFixed(2)}px, 0, 0)`;
+          }
+        }
+        requestAnimationFrame(stepFrame);
+      };
+
+      requestAnimationFrame(stepFrame);
+    };
+
+    const bindAllExisting = () => {
+      document.querySelectorAll('.scrolling-wrapper').forEach(bindMarquee);
+    };
+
+    bindAllExisting();
+
+    const galleryEl = document.getElementById('dynamic-gallery');
+    if (galleryEl) {
+      new MutationObserver(() => bindAllExisting()).observe(galleryEl, { childList: true });
+    }
+  };
+
+  initDraggableMarquees();
 });
