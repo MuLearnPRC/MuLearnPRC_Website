@@ -329,7 +329,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (url) {
         return `
           <div class="photo-frame" data-index="${index}">
-            <img src="${url}" alt="Event Poster ${index}" loading="lazy" onerror="this.parentElement.classList.add('placeholder-frame'); this.parentElement.innerHTML='<div class=\\'photo-frame-inner\\'><svg class=\\'photo-icon\\' width=\\'22\\' height=\\'22\\' viewBox=\\'0 0 24 24\\' fill=\\'none\\' stroke=\\'currentColor\\' stroke-width=\\'1.8\\' stroke-linecap=\\'round\\' stroke-linejoin=\\'round\\'><rect x=\\'3\\' y=\\'3\\' width=\\'18\\' height=\\'18\\' rx=\\'4\\' ry=\\'4\\'></rect><circle cx=\\'8.5\\' cy=\\'8.5\\' r=\\'1.5\\'></circle><polyline points=\\'21 15 16 10 5 21\\'></polyline></svg><span>Add Photo</span></div>';">
+            <img src="${url}" alt="Event Poster ${index}" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('placeholder-frame'); this.parentElement.innerHTML='<div class=\\'photo-frame-inner\\'><svg class=\\'photo-icon\\' width=\\'22\\' height=\\'22\\' viewBox=\\'0 0 24 24\\' fill=\\'none\\' stroke=\\'currentColor\\' stroke-width=\\'1.8\\' stroke-linecap=\\'round\\' stroke-linejoin=\\'round\\'><rect x=\\'3\\' y=\\'3\\' width=\\'18\\' height=\\'18\\' rx=\\'4\\' ry=\\'4\\'></rect><circle cx=\\'8.5\\' cy=\\'8.5\\' r=\\'1.5\\'></circle><polyline points=\\'21 15 16 10 5 21\\'></polyline></svg><span>Add Photo</span></div>';">
           </div>`;
       }
       return `
