@@ -1381,20 +1381,6 @@ main > section.dashboard-section:first-of-type {
   white-space: nowrap;
 }
 
-.leaderboard-card::after {
-  content: "SCROLL TABLE FOR ALL RANKINGS ↑↓";
-  display: block;
-  padding: 9px 16px;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  background: var(--bg-canvas);
-  color: var(--ink-muted);
-  border-top: 2px solid var(--border-ink);
-}
-
 .leaderboard-table-wrapper {
   max-height: clamp(460px, 68vh, 640px);
   overflow-y: auto;
@@ -2439,11 +2425,6 @@ main > section.dashboard-section:first-of-type {
 
   .lb-member-info {
     gap: 8px;
-  }
-
-  .leaderboard-card::after {
-    font-size: 10px;
-    padding: 8px 10px;
   }
 
   .photo-col-hero,
