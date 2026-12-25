@@ -1381,8 +1381,46 @@ main > section.dashboard-section:first-of-type {
   white-space: nowrap;
 }
 
+.leaderboard-card::after {
+  content: "SCROLL TABLE FOR ALL RANKINGS ↑↓";
+  display: block;
+  padding: 9px 16px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  background: var(--bg-canvas);
+  color: var(--ink-muted);
+  border-top: 2px solid var(--border-ink);
+}
+
 .leaderboard-table-wrapper {
+  max-height: clamp(460px, 68vh, 640px);
+  overflow-y: auto;
   overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--mu-purple) var(--bg-band-alt);
+}
+
+.leaderboard-table-wrapper::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.leaderboard-table-wrapper::-webkit-scrollbar-track {
+  background: var(--bg-band-alt);
+  border-left: 2px solid var(--border-ink);
+}
+
+.leaderboard-table-wrapper::-webkit-scrollbar-thumb {
+  background: var(--mu-purple);
+  border: 2px solid var(--border-ink);
+  border-radius: 99px;
+}
+
+.leaderboard-table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: var(--mu-purple-deep);
 }
 
 .leaderboard-table {
@@ -1393,10 +1431,14 @@ main > section.dashboard-section:first-of-type {
 
 .leaderboard-table thead tr {
   background: var(--bg-canvas);
-  border-bottom: 3px solid var(--border-ink);
 }
 
 .leaderboard-table th {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--bg-canvas);
+  box-shadow: inset 0 -3px 0 var(--border-ink);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 800;
@@ -1482,14 +1524,30 @@ main > section.dashboard-section:first-of-type {
   gap: 10px;
 }
 
+.leaderboard-row td:last-child {
+  text-align: right;
+}
+
 .lb-avatar {
   width: 34px;
   height: 34px;
   border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--hard-ink);
   object-fit: cover;
   border: 2px solid var(--border-ink);
   flex-shrink: 0;
 }
+
+.bg-avatar-1 { background: var(--mu-lilac); }
+.bg-avatar-2 { background: var(--mu-gold); }
+.bg-avatar-3 { background: var(--mu-teal); }
+.bg-avatar-4 { background: var(--mu-rose); }
+.bg-avatar-5 { background: var(--mu-purple); color: var(--white); }
 
 .lb-name {
   display: block;
@@ -2232,6 +2290,10 @@ main > section.dashboard-section:first-of-type {
 
   .leaderboard-column {
     position: static;
+  }
+
+  .leaderboard-table-wrapper {
+    max-height: 460px;
   }
 
   .stats-container, .stats-grid, .stats-bento-grid,
