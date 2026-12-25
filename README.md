@@ -13,7 +13,7 @@ Welcome to the repository for the **MuLearn PRC (Providence College of Engineeri
 | [app.js](app.js) | Theme switcher, mobile drawer, scroll-spy, GSAP reveals, Hero KPI sync, Events loader | `app.js?v=9` |
 | [execom.js](execom.js) | Renders the Execom Member grid dynamically from Google Sheets | `execom.js?v=5` |
 | [leaderboard.js](leaderboard.js) | Renders sorted Karma rankings & total chapter Karma from Google Sheets | `leaderboard.js?v=5` |
-| [gallery.js](gallery.js) | Builds the 3-row alternating marquee gallery from Google Sheets | `gallery.js?v=3` |
+| [gallery.js](gallery.js) | Builds the 3-row alternating marquee gallery from Google Sheets | `gallery.js?v=4` |
 | `gsap.min.js` & `ScrollTrigger.min.js` | Bundled GSAP animation runtime | Local offline vendor scripts |
 | `papaparse.min.js` | Client-side CSV parser for live Google Sheets endpoints | Local offline vendor script |
 | `assets/` | Local static graphics (`logo.png`, `hero_team.png`) | Transparent MuLearn badge logo |
