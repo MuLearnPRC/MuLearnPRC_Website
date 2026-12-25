@@ -12,13 +12,13 @@
   <link rel="shortcut icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="favicon.png">
   
-  <!-- Google Fonts: Space Grotesk (Display), Plus Jakarta Sans (Body), JetBrains Mono (Telemetry) -->
+  <!-- Google Fonts: Space Grotesk (Display), Inter & Plus Jakarta Sans (Body), JetBrains Mono (Telemetry) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
   
   <!-- GSAP & ScrollTrigger -->
   <script src="gsap.min.js"></script>
@@ -26,16 +26,10 @@
 </head>
 <body>
 
-  <!-- Synthesized Architectural Grid & Radial Spotlight Backdrop -->
+  <!-- Neo-Brutalist Graph Grid Backdrop -->
   <div class="canvas-background-container" aria-hidden="true">
     <div class="backdrop-grid"></div>
-    <div class="backdrop-spotlight backdrop-spotlight-1"></div>
-    <div class="backdrop-spotlight backdrop-spotlight-2"></div>
   </div>
-
-  <!-- Dynamic Background Blobs -->
-  <div class="blob blob-1"></div>
-  <div class="blob blob-2"></div>
 
   <!-- Header Section -->
   <header class="navbar-header">
@@ -108,21 +102,33 @@
     
     <!-- Hero Section -->
     <section class="hero-section" id="home">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-sun" aria-hidden="true"></div>
+      <div class="hero-ring r1" aria-hidden="true"></div>
+      <div class="hero-ring r2" aria-hidden="true"></div>
+      <div class="hero-coin c1" aria-hidden="true">&mu;</div>
+      <div class="hero-coin c2" aria-hidden="true">&#9733;</div>
       <div class="hero-container">
         
         <!-- Hero Text -->
         <div class="hero-text-content">
           <div class="hero-badge">
-            <span class="badge-live-dot" aria-hidden="true"></span>
-            <span>TOGETHER WE GROW // &mu;LEARN PRC</span>
+            <span class="badge-pill">EXECOM // 2026</span>
+            <span>Providence College &middot; &mu;Learn PRC</span>
           </div>
           <h1 class="hero-heading">
-            MuLearn PRC <br>
-            <span class="highlight">Execom Members</span>
+            <span class="stroke">MuLearn PRC</span><br>
+            <span class="solid highlight">Execom Members</span>
           </h1>
           <p class="hero-subtext">
-            A passionate team of <span id="hero-member-count">19</span> members working together to build a vibrant learning community at Providence College of Engineering.
+            A passionate team of <em class="hero-em"><span id="hero-member-count">19</span>+ Builders</em> mining skills, earning Karma, and building a vibrant learning community at Providence College of Engineering.
           </p>
+          <div class="hero-meta">
+            <span class="meta-chip gold">2026 COHORT</span>
+            <span class="meta-chip">PROVIDENCE PRC</span>
+            <span class="meta-chip">PEER LEARNING</span>
+            <span class="meta-chip">&mu;LEARN CAMPUS</span>
+          </div>
           <div class="hero-ctas">
             <a href="#execom" class="btn btn-primary">
               Meet the Team
@@ -155,20 +161,23 @@
               </svg>
             </a>
           </div>
+          <div class="hero-stats" aria-label="Chapter highlights">
+            <div><strong id="hero-stat-members">22</strong><span>Execom Leads</span></div>
+            <div><strong id="hero-stat-karma">405K+</strong><span>Karma Earned</span></div>
+            <div><strong>2022–26</strong><span>Chapter Era</span></div>
+          </div>
         </div>
 
         <!-- Hero Image Frame -->
         <div class="hero-image-wrapper">
-          <!-- Decorative Dots Pattern Grid -->
-          <div class="dots-grid dots-top"></div>
-          <div class="dots-grid dots-bottom"></div>
+          <div class="coin-burst" aria-hidden="true">LIVE SYNC<small>2026 Cohort</small></div>
+          <div class="hero-squiggle" aria-hidden="true">
+            <svg width="140" height="28" viewBox="0 0 150 30" fill="none" role="presentation">
+              <path d="M3 20 Q 18 5, 33 17 T 63 17 T 93 17 T 123 17 T 153 15" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          </div>
           
-          <!-- Decorative Sparkles -->
-          <div class="sparkle sparkle-1">✦</div>
-          <div class="sparkle sparkle-2">✦</div>
-          <div class="sparkle sparkle-3">✦</div>
-          
-          <!-- Image mask container (3D Perspective Showcase Frame) -->
+          <!-- Image mask container (Neo-Brutalist Poster Showcase Frame) -->
           <div class="blob-frame-container" id="heroTiltCard">
             <div class="hero-frame-shine" aria-hidden="true"></div>
             <img src="assets/hero_team.png" alt="MuLearn PRC Execom Members Group Photo" class="team-group-img" onerror="this.src='https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1000'">
@@ -177,15 +186,45 @@
               <span>EXECOM // 2026</span>
             </div>
           </div>
+          <div class="hero-mini-card" aria-hidden="true">
+            <span class="chip">&mu;CHAPTER &middot; PRC</span>
+            <div class="row">
+              <span class="mini-avatar">&mu;</span>
+              <div><b>Karma Mining Engine</b><small>Active Execom &amp; Live Sheet</small></div>
+            </div>
+            <div class="mini-progress"><i style="width: 78%;"></i></div>
+            <div class="karma-line"><span>405,941+ Total Karma</span><strong>LIVE</strong></div>
+          </div>
         </div>
 
+      </div>
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span><b>&bull;</b>&nbsp;&nbsp;EXPLORE</span>
+          <span><b>&bull;</b>&nbsp;&nbsp;LEARN</span>
+          <span><b>&bull;</b>&nbsp;&nbsp;COLLABORATE</span>
+          <span><b>&bull;</b>&nbsp;&nbsp;GROW</span>
+          <span><b>&bull;</b>&nbsp;&nbsp;EARN KARMA</span>
+          <span><b>&bull;</b>&nbsp;&nbsp;&mu;LEARN PRC</span>
+          <span><b>&bull;</b>&nbsp;&nbsp;2026 EXECOM</span>
+          <span><b>&bull;</b>&nbsp;&nbsp;GENESIS 3.0 COMING SOON</span>
+          <span><b>&bull;</b>&nbsp;&nbsp;EXPLORE</span>
+          <span><b>&bull;</b>&nbsp;&nbsp;LEARN</span>
+          <span><b>&bull;</b>&nbsp;&nbsp;COLLABORATE</span>
+          <span><b>&bull;</b>&nbsp;&nbsp;GROW</span>
+          <span><b>&bull;</b>&nbsp;&nbsp;EARN KARMA</span>
+          <span><b>&bull;</b>&nbsp;&nbsp;&mu;LEARN PRC</span>
+          <span><b>&bull;</b>&nbsp;&nbsp;2026 EXECOM</span>
+          <span><b>&bull;</b>&nbsp;&nbsp;GENESIS 3.0 COMING SOON</span>
+        </div>
       </div>
     </section>
 
     <!-- Manifesto Section -->
     <section class="manifesto-section">
       <div class="manifesto-container">
-        <h2 class="manifesto-text">We are the architects of tomorrow, building a vibrant ecosystem where curiosity meets innovation.</h2>
+        <span class="manifesto-eyebrow">MANIFESTO // 2026</span>
+        <h2 class="manifesto-text">We are the <mark>architects of tomorrow</mark>, building a vibrant ecosystem where <mark>curiosity meets innovation</mark>.</h2>
       </div>
     </section>
 
@@ -425,10 +464,22 @@
   <!-- Join CTA Section -->
   <section class="dashboard-section join-cta-section">
     <div class="join-cta-container">
-      <h2 class="join-cta-title">Ready to shape the future?</h2>
-      <p class="join-cta-desc">Join MuLearn PRC today and start your journey of continuous learning and building.</p>
-      <a href="https://mulearn.org" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-large">Join the Community</a>
-      <p class="join-cta-note">Genesis 3.0 Coming Soon</p>
+      <div class="join-cta-copy">
+        <span class="join-cta-pill">NEXT CHAPTER // PROV-PRC</span>
+        <h2 class="join-cta-title">Ready to shape the future?</h2>
+        <p class="join-cta-desc">Join MuLearn PRC today and start your journey of continuous learning, peer mentorship, and Karma building.</p>
+        <div class="join-cta-actions">
+          <a href="https://mulearn.org" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-large">Join the Community &rarr;</a>
+          <span class="join-cta-note">Genesis 3.0 Coming Soon</span>
+        </div>
+      </div>
+      <div class="join-cta-emblem" aria-hidden="true">
+        <div class="cta-emblem-ring">
+          <span>GENESIS 3.0</span>
+          <strong>2026</strong>
+          <small>COMING SOON</small>
+        </div>
+      </div>
     </div>
   </section>
   </main>
@@ -481,7 +532,7 @@
 
   <!-- PapaParse for CSV parsing -->
   <script src="papaparse.min.js"></script>
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
   <script src="leaderboard.js?v=5"></script>
   <script src="execom.js?v=5"></script>
   <script src="gallery.js?v=3"></script>
