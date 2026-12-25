@@ -254,7 +254,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. GSAP + ScrollTrigger Scrubbed Bidirectional Pop-Up Reveals
+  // 3. Top Reading Scroll Progress Strip (GPU scaleX via rAF)
+  const scrollProgressEl = document.getElementById('scrollProgressBar');
+  if (scrollProgressEl) {
+    let progressRaf = false;
+    const updateScrollProgress = () => {
+      progressRaf = false;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+      scrollProgressEl.style.setProperty('--scroll-progress', pct.toFixed(4));
+    };
+    window.addEventListener('scroll', () => {
+      if (progressRaf) return;
+      progressRaf = true;
+      requestAnimationFrame(updateScrollProgress);
+    }, { passive: true });
+    updateScrollProgress();
+  }
+
+  // 4. GSAP + ScrollTrigger Scrubbed Bidirectional Pop-Ups, Parallax & Title Underlines
   if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
     gsap.registerPlugin(ScrollTrigger);
 
@@ -276,6 +294,61 @@ document.addEventListener('DOMContentLoaded', () => {
       delay: 0.14,
       ease: 'power3.out',
       clearProps: 'transform,opacity'
+    });
+
+    // Subtle Hero geometric parallax using standalone CSS translate (keeps CSS float keyframes intact)
+    const parallaxTargets = [
+      { sel: '.hero-sun', dy: -60 },
+      { sel: '.hero-ring.r1', dy: -42 },
+      { sel: '.hero-ring.r2', dy: -70 },
+      { sel: '.hero-coin.c1', dy: -52 },
+      { sel: '.hero-coin.c2', dy: -36 },
+      { sel: '.hero-image-wrapper', dy: -26 }
+    ];
+    parallaxTargets.forEach(({ sel, dy }) => {
+      const el = document.querySelector(sel);
+      if (!el) return;
+      const stState = { p: 0 };
+      gsap.to(stState, {
+        p: 1,
+        ease: 'none',
+        onUpdate: () => { el.style.translate = `0 ${(stState.p * dy).toFixed(1)}px`; },
+        scrollTrigger: {
+          trigger: '#home',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+          invalidateOnRefresh: true,
+          onRefresh: (self) => {
+            stState.p = self.progress;
+            el.style.translate = `0 ${(self.progress * dy).toFixed(1)}px`;
+          }
+        }
+      });
+    });
+
+    // Section heading underline draw-in scrubbed with scroll
+    document.querySelectorAll('.column-title').forEach((titleEl) => {
+      if (titleEl.closest('.leaderboard-header')) return;
+      const tState = { p: 0 };
+      const setTitlePop = (v) => {
+        tState.p = v;
+        titleEl.style.setProperty('--title-pop', v.toFixed(4));
+      };
+      setTitlePop(0);
+      gsap.to(tState, {
+        p: 1,
+        ease: 'none',
+        onUpdate: () => titleEl.style.setProperty('--title-pop', tState.p.toFixed(4)),
+        scrollTrigger: {
+          trigger: titleEl,
+          start: 'top 94%',
+          end: 'top 72%',
+          scrub: 0.3,
+          invalidateOnRefresh: true,
+          onRefresh: (self) => setTitlePop(self.progress)
+        }
+      });
     });
 
     const attachScrollPop = (selector, opts = {}) => {
