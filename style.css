@@ -1699,6 +1699,11 @@ main > section.dashboard-section:first-of-type {
   animation: eventsScroll 38s linear infinite;
 }
 
+#eventsTrack.is-js-marquee {
+  animation: none !important;
+  will-change: transform;
+}
+
 #events .scrolling-wrapper:hover #eventsTrack {
   animation-play-state: paused;
 }
@@ -1882,6 +1887,19 @@ main > section.dashboard-section:first-of-type {
   width: 100%;
   overflow: hidden;
   padding: 8px 0 12px;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.scrolling-wrapper.is-dragging {
+  cursor: grabbing;
+}
+
+.scrolling-wrapper img {
+  -webkit-user-drag: none;
+  user-select: none;
 }
 
 .scrolling-track {
@@ -1890,6 +1908,10 @@ main > section.dashboard-section:first-of-type {
   width: max-content;
   animation: scrollLeft 44s linear infinite;
   will-change: transform;
+}
+
+.scrolling-track.is-js-marquee {
+  animation: none !important;
 }
 
 .scrolling-wrapper.reverse .scrolling-track {
