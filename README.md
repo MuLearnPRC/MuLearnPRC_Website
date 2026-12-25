@@ -1,161 +1,86 @@
-# MuLearn PRC Official Website
+# MuLearn PRC — Official Website Manager Handbook (2026 Edition)
 
-> **Official web portal for the μLearn chapter at Providence College of Engineering (PRC).**  
-> Built for clean community showcase, live Execom recognition, real-time Karma Leaderboard telemetry, and adaptive event storytelling.
-
----
-
-## 📋 Manager's Executive Summary
-
-Welcome to the **MuLearn PRC Website** repository. This document is the operational handbook for incoming chapter leads, technical leads, and web maintainers.
-
-The website uses a **zero-build, serverless static architecture**:
-- **Zero Build Tools Required:** Pure HTML5, CSS3, and Vanilla ES6+ JavaScript. No Node bundlers, Vite/Webpack pipelines, or compilation steps to maintain.
-- **Google Sheets Headless CMS:** Executive Committee cards, the Karma Leaderboard, Events marquee, and the Gallery stream pull live from **Google Sheets via CSV export** on page load. Update spreadsheets to update the site immediately.
-- **Synthesized Architectural Grid & Dual Themes:** Crisp `32px` grid + dot-node backdrop with ambient radial spotlights seamlessly transitioning between Daylight Violet Light Mode and Editorial Cyber-Obsidian Dark Mode.
-- **Rich Editorial Motion:** GSAP + ScrollTrigger staggered section choreography, 3D cursor-reactive Hero tilt (`#heroTiltCard`), radial card hover spotlights, and `prefers-reduced-motion` accessibility support.
-- **Zero-Crop Event Poster Framing:** Adaptive bento framing dynamically hugs each poster's natural aspect ratio (1:1 square, 4:5 portrait, or landscape) without awkward cropping.
+Welcome to the repository for the **MuLearn PRC (Providence College of Engineering)** campus chapter website. Built as a zero-build vanilla HTML, CSS, and JavaScript web application backed by live Google Sheets CSV feeds, it showcases our Execom team, real-time Karma Leaderboard, chapter milestones (2022–2026), events posters, and photo gallery.
 
 ---
 
-## 🗂️ Repository Structure
+## 1. Repository Architecture
 
-```
-MuLearnPRC_Website/
-├── index.html              # Semantic HTML entry point, meta referrer policy & section layout
-├── style.css               # Design tokens, dual-theme grid backdrop, glass cards, adaptive bento
-├── app.js                  # Core engine: theme switcher, drawer, 3D Hero tilt, GSAP & Events loader
-├── execom.js               # Fetches & renders Executive Committee member cards from CSV
-├── leaderboard.js          # Fetches, sorts & animates the Karma Leaderboard from CSV
-├── gallery.js              # Fetches & renders the 3-row horizontal infinite gallery from CSV
-│
-├── events_urls.json        # Offline backup of Event poster URLs
-├── gallery_urls.json       # Offline backup of Gallery showcase URLs
-├── favicon.png / .ico      # Transparent μ brand favicons
-│
-├── assets/                 # Static visual assets
-│   ├── logo.png            # Transparent MuLearn PRC navbar logo
-│   ├── favicon.png         # Backup transparent favicon asset
-│   └── hero_team.png       # Hero section featured team photo
-│
-├── gsap.min.js             # GSAP animation core library
-├── ScrollTrigger.min.js    # GSAP ScrollTrigger plugin
-├── papaparse.min.js        # High-performance client-side CSV parser
-└── README.md               # Manager's handbook & documentation
-```
-
----
-
-## 🛠️ Technology Stack
-
-| Layer | Technology | Role & Purpose |
+| File | Role | Notes / Cache Tag |
 | :--- | :--- | :--- |
-| **Markup** | HTML5 (Semantic) | Accessible sections, `<meta name="referrer" content="no-referrer">`, modular layout |
-| **Typography** | Google Fonts | `Space Grotesk` (Display), `Plus Jakarta Sans` (Body), `JetBrains Mono` (Telemetry/Meta) |
-| **Styling** | CSS3 Custom Properties | Architectural grid backdrop, dual Light/Dark glass tokens, spotlight `::before` shaders |
-| **Logic** | Vanilla JavaScript (ES6+) | Direct DOM rendering, CSV parsing, 3D pointer perspective & card spotlights |
-| **Animation** | GSAP + ScrollTrigger | Staggered section & card scroll reveals (`once: true`, `clearProps` safe) |
-| **Data Storage** | Google Sheets | Headless live CMS for leads and chapter managers |
-| **Media Delivery** | Google Drive CDN | Direct edge-cached loading via `lh3.googleusercontent.com/d/{FILE_ID}` |
+| [index.html](index.html) | Core layout & semantic section structure | Includes `<meta name="referrer" content="no-referrer">` for Google Drive thumbnails |
+| [style.css](style.css) | Neo-Brutalist Poster & Paper-Grid design system | `style.css?v=11` — supports Light & Dark themes + responsive mobile drawer |
+| [app.js](app.js) | Theme switcher, mobile drawer, scroll-spy, GSAP reveals, Hero KPI sync, Events loader | `app.js?v=9` |
+| [execom.js](execom.js) | Renders the Execom Member grid dynamically from Google Sheets | `execom.js?v=5` |
+| [leaderboard.js](leaderboard.js) | Renders sorted Karma rankings & total chapter Karma from Google Sheets | `leaderboard.js?v=5` |
+| [gallery.js](gallery.js) | Builds the 3-row alternating marquee gallery from Google Sheets | `gallery.js?v=3` |
+| `gsap.min.js` & `ScrollTrigger.min.js` | Bundled GSAP animation runtime | Local offline vendor scripts |
+| `papaparse.min.js` | Client-side CSV parser for live Google Sheets endpoints | Local offline vendor script |
+| `assets/` | Local static graphics (`logo.png`, `hero_team.png`) | Transparent MuLearn badge logo |
+| `favicon.png` & `favicon.ico` | Transparent browser & Apple Touch favicons | Root icons referenced by `index.html` |
+
+> **Important:** Do **not** remove `<meta name="referrer" content="no-referrer">` from `index.html` or `referrerpolicy="no-referrer"` on dynamically loaded Drive images. Chromium blocks external `lh3.googleusercontent.com/d/...` embeds with `ERR_BLOCKED_BY_ORB` if HTTP referrer headers are sent.
 
 ---
 
-## 📊 Live Google Sheets Data Integration (Manager's Guide)
+## 2. Visual Design System (Neo-Brutalist Poster Style)
 
-All dynamic data updates live on refresh by editing the connected Google Sheets.
+The visual direction draws from a **Neo-Brutalist Graph-Grid Poster aesthetic**:
 
-### Connected Google Sheets Overview
+- **Light Mode (Default):**
+  - Canvas Paper Grid (`34px x 34px`): `#f6e9d8` cream background with subtle `rgba(17, 17, 17, 0.048)` graph lines
+  - Hero & Genesis CTA Banner: `#fb6624` vibrant orange with geometric poster rings, sun emblem, coins, and a full-width `#111111` scrolling ticker
+  - Alternating High-Contrast Bands: `#ecdfcf` deep cream (Execom + Leaderboard, Events, About Pillars) and `#35b3a8` teal (Community Voices with alternating cream and obsidian cards)
+  - Hard Outlined Chrome: `2.5px–3px solid #111111` borders and crisp `4px–8px` offset block shadows (`#111111` / `#f2b96a`) with zero soft blur haze
+- **Dark Mode (`[data-theme="dark"]`):**
+  - Preserves the crisp poster framing in a Midnight Night-Shift palette (`#13110f` obsidian paper grid, `#1f1b18` card surfaces, `#f2b96a` gold outlines, `#fb6624` ember highlights) toggled via `#themeToggle` and `#mobileThemeToggle`.
+- **Typography:**
+  - Display: `Space Grotesk` (700–800, uppercase dual-layer stroke+solid hero display)
+  - Body: `Inter` / `Plus Jakarta Sans`
+  - Technical Labels & Telemetry: `JetBrains Mono`
 
-| Section | Script & Line | Active Google Sheet ID | Purpose |
+---
+
+## 3. Live Google Sheets Integrations
+
+All content updates dynamically without touching code by editing the linked Google Sheets (shared as *Anyone with the link can view*):
+
+| Section | Script File | Sheet ID | Expected Columns / Notes |
 | :--- | :--- | :--- | :--- |
-| **Execom Members** | `execom.js` (Line 2) | `15HUWRhfpYHVxINOAzEvz2eF0t3o5EHgj` | Leadership team cards and roles |
-| **Karma Leaderboard** | `leaderboard.js` (Line 2) | `1aZSfgWH9AKmDjOsUasiYE29tMsAC8jR1` | Student karma rankings, points, MuIDs & levels |
-| **Events Marquee** | `app.js` (Line 322) | `1k9kTBNXbByQWnK34ChZGNjt6FGqRC5smw4g7mYnZXl0` | Adaptive zero-crop bento event marquee (`eventsTrack`) |
-| **Dynamic Gallery** | `gallery.js` (Line 3) | `1bseK0dgDdbsBYoHn4nx28zqTcbMRFcDA` | 3-row infinite showcase photo stream |
+| **Execom Members** | `execom.js` | `15HUWRhfpYHVxINOAzEvz2eF0t3o5EHgj` | Member Name, Role, Photo Drive URL |
+| **Karma Leaderboard** | `leaderboard.js` | `1aZSfgWH9AKmDjOsUasiYE29tMsAC8jR1` | Member Name, Level, MuID, Karma Points |
+| **Events Poster Marquee** | `app.js` | `1k9kTBNXbByQWnK34ChZGNjt6FGqRC5smw4g7mYnZXl0` | Google Drive image links rendered in an adaptive zero-crop Hero -> Paired bento sequence |
+| **Community Gallery** | `gallery.js` | `1bseK0dgDdbsBYoHn4nx28zqTcbMRFcDA` | Event photos arranged across 3 alternating scrolling tracks |
+
+### Cache Busting After Code Edits
+Whenever you modify `style.css` or any `.js` file, increment its query parameter (`?v=...`) in `index.html` so returning visitors fetch the latest asset immediately.
 
 ---
 
-### Sheet Schemas & Formatting Rules
+## 4. Sections & Content Checklist
 
-#### 1. Execom Sheet (`execom.js`)
-- **Expected Columns (Case-Sensitive):**
-  ```csv
-  Team,Role,Name,Photo Link
-  Campus Leadership,Campus Lead,Georgy Benoy,https://drive.google.com/uc?id=...
-  Campus Leadership,Campus Co-Lead,Jesty Jose,https://drive.google.com/uc?id=...
-  ```
-- **Initials Fallback:** Missing or private photos gracefully fall back to styled gradient initials circles.
-
-#### 2. Karma Leaderboard Sheet (`leaderboard.js`)
-- **Expected Columns (Case-Sensitive):**
-  ```csv
-  full_name,muid,karma,rank,level,join_date,last_karma_gained,graduation_year,department,is_alumni,ig_count,lc_count
-  ```
-- **Features:** Auto-sorts ascending by rank, awards Top 3 medals (`🥇🥈🥉`), aligns Karma with `tabular-nums`, and dynamically totals chapter Karma into the Hero/Stats count-up ticker.
-
-#### 3. Events Marquee Sheet (`app.js`)
-- **Expected Structure:** Single column of Google Drive image URLs in Column A:
-  ```csv
-  https://drive.google.com/file/d/{FILE_ID}/view?usp=sharing
-  ```
-- **Scalable Adaptive Bento:** Alternates full-height hero posters with 2-stacked paired columns (`Hero ↔ Paired`), dynamically adapting to each image's aspect ratio for any photo count (`10` to `50+`). Falls back to `events_urls.json` if offline.
-
-#### 4. Gallery Sheet (`gallery.js`)
-- **Expected Structure:** Single column of Google Drive image URLs in Column A, split evenly across three alternating marquee tracks (`scrollLeft` / `scrollRight`).
+1. **Header (`<header class="navbar-header">`)**: Sticky top bar with transparent chapter logo, section scroll-spy nav links, light/dark toggle (`#themeToggle`), and responsive mobile drawer (`#mobileDrawer`).
+2. **Hero (`#home`) & Ticker Strip**: Dual-layer headline, live Google Sheet KPI sync (`#hero-stat-members`, `#hero-stat-karma`), tilted team photo showcase (`#heroTiltCard`), floating progress mini-card, and infinite `#111111` marquee ticker.
+3. **Manifesto & Stats Bento**: Highlighted chapter manifesto and 4 KPI cards syncing live totals.
+4. **Execom & Karma Leaderboard (`#execom`, `#karma`)**: Two-column layout pairing Execom cards with a sticky orange-headed scoreboard and gold rank badges.
+5. **Our Journey (`#timeline`)**: Horizontal 5-stage milestone strip covering **2022 through 2026** (*Genesis 3.0 & Regional Scale*).
+6. **Events (`#events`)**: Zero-crop adaptive height marquee preserving portrait, square, and landscape poster proportions.
+7. **Community Voices (`#voices`)**: Teal poster band featuring member testimonials in contrasting cream & obsidian cards.
+8. **Gallery (`#gallery`)**: Multi-track infinite photo showcase.
+9. **About Us (`#about`)**: 4 core pillars (`LEARN`, `BUILD`, `SHARE`, `CONNECT`) with color-coded top border accents.
+10. **Genesis 3.0 Banner & Footer (`#contact`)**: High-contrast CTA poster featuring the rotating `GENESIS 3.0 // 2026` seal and official chapter links:
+    - Instagram: `https://instagram.com/mulearn.prc`
+    - LinkedIn: `https://www.linkedin.com/company/mulearn-prc/`
+    - Email: `mailto:prc.mulearn@providence.edu.in`
 
 ---
 
-### ⚠️ Google Drive Image Loading & ORB Policy
+## 5. Local Preview & Git Workflow
 
-Standard Drive links (`drive.google.com/uc?export=view&id=...`) can fail due to 302 redirects and Chromium **Opaque Response Blocking (`ERR_BLOCKED_BY_ORB`)** when an HTTP `Referer` header is sent.
+Run any static HTTP server from this folder (avoid opening `index.html` via `file://`, as CSV fetches and Drive referrers require HTTP/HTTPS):
 
-This codebase solves both reliability issues using:
-1. Direct CDN edge URLs: `https://lh3.googleusercontent.com/d/{FILE_ID}`
-2. Global referrer suppression in `index.html`: `<meta name="referrer" content="no-referrer">`
-
-> **Required Sharing Permission:** Every connected Google Sheet and Drive image folder/file must be shared as **"Anyone with the link → Viewer"**.
-
----
-
-## 💻 Local Development & Testing
-
-```bash
-git clone https://github.com/MuLearnPRC/MuLearnPRC_Website.git
-cd MuLearnPRC_Website
+```powershell
 npx serve .
 ```
 
-> Use a local HTTP server (`npx serve .`, `python -m http.server 8000`, or VS Code **Live Server**) rather than opening `file://` directly so PapaParse CORS requests to Google Sheets execute properly.
-
----
-
-## 🎨 Design System & Customization
-
-### Dual-Theme CSS Variables (`style.css`)
-Theme state is stored in `localStorage('theme')` (`light` / `dark`) and applied via `<html data-theme="...">`:
-- **Light Mode (`:root`):** Soft daylight lilac canvas (`#f7f6fc`), crisp violet accents (`#6d28d9` / `#5b2eff`), frosted white cards (`rgba(255, 255, 255, 0.86)`), hairline borders, diffused layered shadows.
-- **Dark Mode (`[data-theme="dark"]`):** Deep cyber-obsidian canvas (`#07080e`), electric violet + cyan highlights (`#8b5cf6` / `#22d3ee`), translucent glass slabs (`rgba(15, 18, 32, 0.72)`), radial spotlights & architectural `32px` grid texture.
-
-### Cache Busting
-Whenever updating `style.css` or JS files, bump the query versions in `index.html` (currently `style.css?v=10`, `app.js?v=8`, `leaderboard.js?v=5`, `execom.js?v=5`, `gallery.js?v=3`).
-
----
-
-## 🔍 Troubleshooting Guide
-
-1. **Google Sheets data doesn't load (`Failed to load data`):**
-   - Confirm the sheet sharing is **"Anyone with the link can view"** and column headers match the exact schema.
-   - Verify you are testing over `http://` (not raw `file://`).
-2. **Drive photos show fallback initials or placeholders:**
-   - Ensure `<meta name="referrer" content="no-referrer">` remains present in `index.html` `<head>` and that the Drive files are publicly readable.
-3. **Old styles persist after editing CSS/JS:**
-   - Increment `?v=N` in `index.html` before committing.
-
----
-
-## 🤝 Repository & Governance
-
-- **Organization Repository:** [`MuLearnPRC/MuLearnPRC_Website`](https://github.com/MuLearnPRC/MuLearnPRC_Website)
-- **Primary Branch:** `main`
-- **Author:** **RYuK006**
-- **Chapter Contact:** `prc.mulearn@providence.edu.in` • [@mulearn.prc](https://instagram.com/mulearn.prc) • [LinkedIn](https://www.linkedin.com/company/mulearn-prc/)
+All commits must follow clean per-file commits with the chapter author attribution (`RYuK006`).
