@@ -11,13 +11,13 @@
   <link rel="shortcut icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="favicon.png">
   
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Space Grotesk (Display), Plus Jakarta Sans (Body), JetBrains Mono (Telemetry) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
   
   <!-- GSAP & ScrollTrigger -->
   <script src="gsap.min.js"></script>
@@ -25,10 +25,11 @@
 </head>
 <body>
 
-  <!-- Full Page Continuous Ping-Pong Background Video -->
-  <div class="canvas-background-container">
-    <video id="scrollVideo" class="scroll-canvas" autoplay loop muted playsinline preload="metadata"></video>
-    <div class="video-overlay"></div>
+  <!-- Synthesized Architectural Grid & Radial Spotlight Backdrop -->
+  <div class="canvas-background-container" aria-hidden="true">
+    <div class="backdrop-grid"></div>
+    <div class="backdrop-spotlight backdrop-spotlight-1"></div>
+    <div class="backdrop-spotlight backdrop-spotlight-2"></div>
   </div>
 
   <!-- Dynamic Background Blobs -->
@@ -111,8 +112,8 @@
         <!-- Hero Text -->
         <div class="hero-text-content">
           <div class="hero-badge">
-            <span>TOGETHER WE GROW</span>
-            <span class="heart-icon">&hearts;</span>
+            <span class="badge-live-dot" aria-hidden="true"></span>
+            <span>TOGETHER WE GROW // &mu;LEARN PRC</span>
           </div>
           <h1 class="hero-heading">
             MuLearn PRC <br>
@@ -166,9 +167,14 @@
           <div class="sparkle sparkle-2">✦</div>
           <div class="sparkle sparkle-3">✦</div>
           
-          <!-- Image mask container -->
-          <div class="blob-frame-container">
+          <!-- Image mask container (3D Perspective Showcase Frame) -->
+          <div class="blob-frame-container" id="heroTiltCard">
+            <div class="hero-frame-shine" aria-hidden="true"></div>
             <img src="assets/hero_team.png" alt="MuLearn PRC Execom Members Group Photo" class="team-group-img" onerror="this.src='https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1000'">
+            <div class="hero-frame-chip">
+              <span class="hero-chip-dot" aria-hidden="true"></span>
+              <span>EXECOM // 2026</span>
+            </div>
           </div>
         </div>
 
@@ -474,7 +480,7 @@
 
   <!-- PapaParse for CSV parsing -->
   <script src="papaparse.min.js"></script>
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
   <script src="leaderboard.js?v=5"></script>
   <script src="execom.js?v=5"></script>
   <script src="gallery.js?v=3"></script>
