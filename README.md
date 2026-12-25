@@ -9,7 +9,7 @@ Welcome to the repository for the **MuLearn PRC (Providence College of Engineeri
 | File | Role | Notes / Cache Tag |
 | :--- | :--- | :--- |
 | [index.html](index.html) | Core layout & semantic section structure | Includes `<meta name="referrer" content="no-referrer">` for Google Drive thumbnails |
-| [style.css](style.css) | Neo-Brutalist Poster & Paper-Grid design system | `style.css?v=12` — MuLearn Purple palette + Light/Dark themes + responsive mobile drawer |
+| [style.css](style.css) | Neo-Brutalist Poster & Paper-Grid design system | `style.css?v=13` — MuLearn Purple palette + scrollable leaderboard + themes |
 | [app.js](app.js) | Theme switcher, mobile drawer, scroll-spy, GSAP reveals, Hero KPI sync, Events loader | `app.js?v=9` |
 | [execom.js](execom.js) | Renders the Execom Member grid dynamically from Google Sheets | `execom.js?v=5` |
 | [leaderboard.js](leaderboard.js) | Renders sorted Karma rankings & total chapter Karma from Google Sheets | `leaderboard.js?v=5` |
@@ -62,7 +62,7 @@ Whenever you modify `style.css` or any `.js` file, increment its query parameter
 1. **Header (`<header class="navbar-header">`)**: Sticky top bar with transparent chapter logo, section scroll-spy nav links, light/dark toggle (`#themeToggle`), and responsive mobile drawer (`#mobileDrawer`).
 2. **Hero (`#home`) & Ticker Strip**: Dual-layer headline, live Google Sheet KPI sync (`#hero-stat-members`, `#hero-stat-karma`), tilted team photo showcase (`#heroTiltCard`), floating progress mini-card, and infinite `#111111` marquee ticker.
 3. **Manifesto & Stats Bento**: Highlighted chapter manifesto and 4 KPI cards syncing live totals.
-4. **Execom & Karma Leaderboard (`#execom`, `#karma`)**: Two-column layout pairing Execom cards with a sticky orange-headed scoreboard and gold rank badges.
+4. **Execom & Karma Leaderboard (`#execom`, `#karma`)**: Two-column layout pairing Execom cards with a sticky, bounded-height scrollable scoreboard featuring a sticky header and rank medallions.
 5. **Our Journey (`#timeline`)**: Horizontal 5-stage milestone strip covering **2022 through 2026** (*Genesis 3.0 & Regional Scale*).
 6. **Events (`#events`)**: Zero-crop adaptive height marquee preserving portrait, square, and landscape poster proportions.
 7. **Community Voices (`#voices`)**: Teal poster band featuring member testimonials in contrasting cream & obsidian cards.
