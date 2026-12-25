@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
             setHtml += `
               <div class="photo-col ${colClass}">
                 <div class="photo-frame" style="height: 100%;">
-                  <img src="${url}" loading="lazy" alt="Gallery Image" onerror="this.style.display='none'">
+                  <img src="${url}" decoding="async" referrerpolicy="no-referrer" alt="Gallery Image" onerror="this.style.display='none'">
                 </div>
               </div>
             `;
