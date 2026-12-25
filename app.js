@@ -99,18 +99,18 @@ document.addEventListener('DOMContentLoaded', () => {
       if (el) sections.push(el);
     });
 
-    // Find the current active section
-    let currentSectionId = '';
-    
+    // Find the current active section using accurate document coordinates
+    let currentSectionId = 'home';
+
     // Check if we are at the bottom of the page
-    if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 50) {
+    if (window.scrollY < 160) {
+      currentSectionId = 'home';
+    } else if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 50) {
       currentSectionId = 'contact';
     } else {
-      // Standard scroll spy: find the last section whose top is above the scroll position
       sections.forEach(section => {
-        const sectionTop = section.offsetTop || getElementOffsetTop(section);
-        // We use a slight offset so it activates right as it comes into view
-        if (scrollPosition >= sectionTop - 100) {
+        const sectionTop = getElementOffsetTop(section);
+        if (scrollPosition >= sectionTop - 110) {
           currentSectionId = section.getAttribute('id');
         }
       });
@@ -135,14 +135,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  // Helper to get absolute offset top
+  // Helper to get accurate document vertical offset
   function getElementOffsetTop(el) {
-    let top = 0;
-    while (el) {
-      top += el.offsetTop;
-      el = el.offsetParent;
-    }
-    return top;
+    return el.getBoundingClientRect().top + window.scrollY;
   }
 
   window.addEventListener('scroll', updateActiveLink);
