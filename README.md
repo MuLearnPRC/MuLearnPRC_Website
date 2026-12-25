@@ -9,7 +9,7 @@ Welcome to the repository for the **MuLearn PRC (Providence College of Engineeri
 | File | Role | Notes / Cache Tag |
 | :--- | :--- | :--- |
 | [index.html](index.html) | Core layout & semantic section structure | Includes `<meta name="referrer" content="no-referrer">` for Google Drive thumbnails |
-| [style.css](style.css) | Neo-Brutalist Poster & Paper-Grid design system | `style.css?v=11` — supports Light & Dark themes + responsive mobile drawer |
+| [style.css](style.css) | Neo-Brutalist Poster & Paper-Grid design system | `style.css?v=12` — MuLearn Purple palette + Light/Dark themes + responsive mobile drawer |
 | [app.js](app.js) | Theme switcher, mobile drawer, scroll-spy, GSAP reveals, Hero KPI sync, Events loader | `app.js?v=9` |
 | [execom.js](execom.js) | Renders the Execom Member grid dynamically from Google Sheets | `execom.js?v=5` |
 | [leaderboard.js](leaderboard.js) | Renders sorted Karma rankings & total chapter Karma from Google Sheets | `leaderboard.js?v=5` |
@@ -23,17 +23,17 @@ Welcome to the repository for the **MuLearn PRC (Providence College of Engineeri
 
 ---
 
-## 2. Visual Design System (Neo-Brutalist Poster Style)
+## 2. Visual Design System (MuLearn Purple Neo-Brutalist Poster)
 
-The visual direction draws from a **Neo-Brutalist Graph-Grid Poster aesthetic**:
+The visual direction combines **MuLearn's brand Purple** with a **Neo-Brutalist Graph-Grid Poster aesthetic**:
 
 - **Light Mode (Default):**
-  - Canvas Paper Grid (`34px x 34px`): `#f6e9d8` cream background with subtle `rgba(17, 17, 17, 0.048)` graph lines
-  - Hero & Genesis CTA Banner: `#fb6624` vibrant orange with geometric poster rings, sun emblem, coins, and a full-width `#111111` scrolling ticker
-  - Alternating High-Contrast Bands: `#ecdfcf` deep cream (Execom + Leaderboard, Events, About Pillars) and `#35b3a8` teal (Community Voices with alternating cream and obsidian cards)
-  - Hard Outlined Chrome: `2.5px–3px solid #111111` borders and crisp `4px–8px` offset block shadows (`#111111` / `#f2b96a`) with zero soft blur haze
+  - Canvas Paper Grid (`34px x 34px`): `#f6f1fc` lavender-ivory background with subtle `rgba(91, 33, 182, 0.062)` graph lines
+  - Hero & Genesis CTA Banner: `#7c3aed`–`#6d28d9` royal violet with canary gold (`#fde047`), mint-teal (`#2dd4bf`), and rose (`#f472b6`) geometric accents, and a full-width `#111111` scrolling ticker
+  - Alternating High-Contrast Bands: `#eae0fa` deep lavender (Execom + Leaderboard, Events, About Pillars) and `#2dd4bf` mint-teal (Community Voices with contrasting cream and obsidian cards)
+  - Hard Outlined Chrome: `2.5px–3px solid #111111` borders and crisp `4px–8px` offset block shadows (`#111111` / `#fde047`) with zero soft blur haze
 - **Dark Mode (`[data-theme="dark"]`):**
-  - Preserves the crisp poster framing in a Midnight Night-Shift palette (`#13110f` obsidian paper grid, `#1f1b18` card surfaces, `#f2b96a` gold outlines, `#fb6624` ember highlights) toggled via `#themeToggle` and `#mobileThemeToggle`.
+  - Preserves crisp poster framing in a Midnight Violet palette (`#0f0b1a` deep midnight paper grid, `#191429` plum charcoal card surfaces, `#c4b5fd` lavender outlines, `#fde047` gold highlights, `#0f4c46` emerald-teal Voices band) toggled via `#themeToggle` and `#mobileThemeToggle`.
 - **Typography:**
   - Display: `Space Grotesk` (700–800, uppercase dual-layer stroke+solid hero display)
   - Body: `Inter` / `Plus Jakarta Sans`
@@ -67,7 +67,7 @@ Whenever you modify `style.css` or any `.js` file, increment its query parameter
 6. **Events (`#events`)**: Zero-crop adaptive height marquee preserving portrait, square, and landscape poster proportions.
 7. **Community Voices (`#voices`)**: Teal poster band featuring member testimonials in contrasting cream & obsidian cards.
 8. **Gallery (`#gallery`)**: Multi-track infinite photo showcase.
-9. **About Us (`#about`)**: 4 core pillars (`LEARN`, `BUILD`, `SHARE`, `CONNECT`) with color-coded top border accents.
+9. **About Us (`#about`)**: 4 core pillars (`LEARN`, `BUILD`, `SHARE`, `CONNECT`) with purple, mint-teal, obsidian/lilac, and rose top border accents.
 10. **Genesis 3.0 Banner & Footer (`#contact`)**: High-contrast CTA poster featuring the rotating `GENESIS 3.0 // 2026` seal and official chapter links:
     - Instagram: `https://instagram.com/mulearn.prc`
     - LinkedIn: `https://www.linkedin.com/company/mulearn-prc/`
